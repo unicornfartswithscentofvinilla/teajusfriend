@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Produce — GrowLocal</title>
+<meta name="description" content="Discover the best local seasonal crops to grow at home or buy from farmers near you.">
+<meta name="theme-color" content="#4B7A4E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/farm-theme.css">
+</head>
+<body class="field-texture">
+
+<!-- ================================================
+     HEADER
+     ================================================ -->
+<header class="sticky top-0 z-50 backdrop-blur-sm border-b-4 border-[var(--moss)] bg-[var(--cream)]/95">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
+    <a href="index.html" class="flex items-center gap-2">
+      <span class="text-3xl">🌱</span>
+      <span class="font-display text-xl font-semibold text-[var(--moss-dark)]">GrowLocal</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-5 font-display text-[15px] text-[var(--brown)]">
+      <a href="grow.html"      class="hover:text-[var(--terracotta)] transition-colors">Grow Guide</a>
+      <a href="produce.html"   class="text-[var(--moss-dark)] font-semibold border-b-2 border-[var(--moss)] pb-1">Local Produce</a>
+      <a href="community.html" class="hover:text-[var(--terracotta)] transition-colors">Community</a>
+      <a href="about.html"     class="hover:text-[var(--terracotta)] transition-colors">About</a>
+      <a href="contact.html"   class="hover:text-[var(--terracotta)] transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="login.html" class="hover:text-[var(--terracotta)] font-display text-[15px] text-[var(--brown)] font-semibold">Login</a>
+      <a href="cart.html" class="text-2xl hover:text-[var(--terracotta)] transition-colors relative" aria-label="Cart">
+        🧺
+        <span id="cartCountGlobal" class="absolute -top-2 -right-2 bg-[var(--terracotta)] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+      </a>
+      <a href="quiz.html" class="btn-bubble btn-terra font-semibold px-5 py-2 text-sm hidden sm:inline-flex">🎯 Find My Plant</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================
+     PAGE HEADER
+     ================================================ -->
+<section class="page-header-strip text-center" style="background:linear-gradient(160deg,#F6D9A6 0%,#FDF4E3 65%,var(--cream) 100%);">
+  <div class="max-w-3xl mx-auto scroll-fade">
+    <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-3">🥬 Local Spotlight</p>
+    <h1 class="font-display font-semibold text-[var(--moss-dark)] leading-tight mb-4"
+        style="font-size:clamp(2.2rem,5vw,3.6rem);">
+      Fresh, Local &amp; <span style="color:var(--terracotta)">Worth Growing!</span>
+    </h1>
+    <p class="text-[var(--brown)]/75 text-lg leading-relaxed mb-6">
+      Everyday kitchen staples to hidden gems — discover the best local crops you can grow at home or pick up straight from a nearby farm.
+    </p>
+    <div class="text-5xl tracking-widest" aria-hidden="true">🍅 🥬 🌶️ 🧅 🥒 🌾</div>
+  </div>
+</section>
+
+<!-- Hill -->
+<div style="line-height:0;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:50px;display:block;background:#F6D9A6;">
+    <path d="M0,40 C360,0 720,60 1080,25 C1260,10 1380,45 1440,35 L1440,60 L0,60 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ================================================
+     FILTER + PRODUCE GRID
+     ================================================ -->
+<section id="filter" class="py-20 px-5" style="background:var(--cream);">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Filter buttons -->
+    <div class="flex flex-wrap justify-center gap-3 mb-10 scroll-fade" role="group" aria-label="Filter by category">
+      <button class="filter-btn active" data-filter="all"    id="filterAll">🌿 All</button>
+      <button class="filter-btn"        data-filter="herb"   id="filterHerb">🌿 Herbs</button>
+      <button class="filter-btn"        data-filter="veggie" id="filterVeg">🥦 Vegetables</button>
+      <button class="filter-btn"        data-filter="fruit"  id="filterFruit">🍅 Fruits</button>
+      <button class="filter-btn"        data-filter="grain"  id="filterGrain">🌾 Grains</button>
+    </div>
+
+    <!-- Grid -->
+    <div id="produceGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+      <!-- Holy Basil -->
+      <article class="produce-card" data-category="herb" id="card-basil" onclick="addToList('Holy Basil')">
+        <div class="relative overflow-hidden" style="border-bottom:3px solid var(--cream-2);">
+          <img src="Assets/local_products.png" alt="Fresh holy basil" class="w-full object-cover" style="height:160px; transition:transform .5s ease;">
+          <span class="absolute top-3 right-3 font-display text-xs font-semibold px-3 py-1 rounded-full" style="background:var(--leaf);color:white; transform:rotate(-3deg);">Year-round</span>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-2xl">🌿</span>
+            <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Holy Basil</h3>
+          </div>
+          <p class="text-xs text-[var(--brown)]/65 mb-3 leading-relaxed">The #1 herb for home cooking — grow in small pots, harvest in 30 days!</p>
+          <div class="flex items-center justify-between text-xs pb-2 mb-2" style="border-bottom:1px dashed var(--cream-2);">
+            <span class="text-[var(--brown)]/55">Harvest time</span>
+            <span class="font-semibold text-[var(--moss-dark)]">30–45 days</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--brown)]/55">Difficulty</span>
+            <span class="font-display font-semibold px-2 py-0.5 rounded-full text-xs" style="background:#e8f5e9;color:var(--moss-dark);">Easy</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">Indoors OK</span>
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">Fast</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chili Pepper -->
+      <article class="produce-card" data-category="veggie" id="card-chili" onclick="addToList('Chili Pepper')">
+        <div class="relative overflow-hidden" style="border-bottom:3px solid var(--cream-2);">
+          <img src="Assets/local_products.png" alt="Chili peppers" class="w-full object-cover" style="height:160px; transition:transform .5s ease;">
+          <span class="absolute top-3 right-3 font-display text-xs font-semibold px-3 py-1 rounded-full" style="background:var(--terracotta);color:white; transform:rotate(-3deg);">All Seasons</span>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-2xl">🌶️</span>
+            <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Chili Pepper</h3>
+          </div>
+          <p class="text-xs text-[var(--brown)]/65 mb-3 leading-relaxed">One plant = hundreds of chilies per season. Loves heat and sun!</p>
+          <div class="flex items-center justify-between text-xs pb-2 mb-2" style="border-bottom:1px dashed var(--cream-2);">
+            <span class="text-[var(--brown)]/55">Harvest time</span>
+            <span class="font-semibold text-[var(--moss-dark)]">60–90 days</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--brown)]/55">Difficulty</span>
+            <span class="font-display font-semibold px-2 py-0.5 rounded-full text-xs" style="background:#e8f5e9;color:var(--moss-dark);">Easy</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">Balcony</span>
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">High Yield</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Morning Glory -->
+      <article class="produce-card" data-category="veggie" id="card-morning-glory" onclick="addToList('Morning Glory')">
+        <div class="relative overflow-hidden" style="border-bottom:3px solid var(--cream-2);">
+          <img src="Assets/local_products.png" alt="Morning glory" class="w-full object-cover" style="height:160px; transition:transform .5s ease;">
+          <span class="absolute top-3 right-3 font-display text-xs font-semibold px-3 py-1 rounded-full" style="background:var(--sun);color:var(--brown); transform:rotate(-3deg);">Fastest!</span>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-2xl">🥬</span>
+            <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Morning Glory</h3>
+          </div>
+          <p class="text-xs text-[var(--brown)]/65 mb-3 leading-relaxed">Seed to harvest in just 3 weeks! Rich in iron, perfect for stir-fry.</p>
+          <div class="flex items-center justify-between text-xs pb-2 mb-2" style="border-bottom:1px dashed var(--cream-2);">
+            <span class="text-[var(--brown)]/55">Harvest time</span>
+            <span class="font-semibold text-[var(--moss-dark)]">21–30 days</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--brown)]/55">Difficulty</span>
+            <span class="font-display font-semibold px-2 py-0.5 rounded-full text-xs" style="background:#e8f5e9;color:var(--moss-dark);">Easy</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">Beginner</span>
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">Super Fast</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lemongrass -->
+      <article class="produce-card" data-category="herb" id="card-lemongrass" onclick="addToList('Lemongrass')">
+        <div class="relative overflow-hidden" style="border-bottom:3px solid var(--cream-2);">
+          <img src="Assets/local_products.png" alt="Lemongrass" class="w-full object-cover" style="height:160px; transition:transform .5s ease;">
+          <span class="absolute top-3 right-3 font-display text-xs font-semibold px-3 py-1 rounded-full" style="background:var(--leaf);color:white; transform:rotate(-3deg);">Year-round</span>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-2xl">🍃</span>
+            <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Lemongrass</h3>
+          </div>
+          <p class="text-xs text-[var(--brown)]/65 mb-3 leading-relaxed">Plant once, harvest forever. Naturally repels mosquitoes!</p>
+          <div class="flex items-center justify-between text-xs pb-2 mb-2" style="border-bottom:1px dashed var(--cream-2);">
+            <span class="text-[var(--brown)]/55">Harvest time</span>
+            <span class="font-semibold text-[var(--moss-dark)]">90–120 days</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--brown)]/55">Difficulty</span>
+            <span class="font-display font-semibold px-2 py-0.5 rounded-full text-xs" style="background:#e8f5e9;color:var(--moss-dark);">Easy</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">Perennial</span>
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">Bug Repellent</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cherry Tomato -->
+      <article class="produce-card" data-category="fruit" id="card-tomato" onclick="addToList('Cherry Tomato')">
+        <div class="relative overflow-hidden" style="border-bottom:3px solid var(--cream-2);">
+          <img src="Assets/local_products.png" alt="Cherry tomato" class="w-full object-cover" style="height:160px; transition:transform .5s ease;">
+          <span class="absolute top-3 right-3 font-display text-xs font-semibold px-3 py-1 rounded-full" style="background:#c0392b;color:white; transform:rotate(-3deg);">Cool Season</span>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-2xl">🍅</span>
+            <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Cherry Tomato</h3>
+          </div>
+          <p class="text-xs text-[var(--brown)]/65 mb-3 leading-relaxed">Up to 500 fruits per season from a single pot. Compact and prolific!</p>
+          <div class="flex items-center justify-between text-xs pb-2 mb-2" style="border-bottom:1px dashed var(--cream-2);">
+            <span class="text-[var(--brown)]/55">Harvest time</span>
+            <span class="font-semibold text-[var(--moss-dark)]">50–70 days</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--brown)]/55">Difficulty</span>
+            <span class="font-display font-semibold px-2 py-0.5 rounded-full text-xs" style="background:#fff3cd;color:#7d5a00;">Medium</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">High Yield</span>
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">Pot Friendly</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Green Onion -->
+      <article class="produce-card" data-category="herb" id="card-onion" onclick="addToList('Green Onion')">
+        <div class="relative overflow-hidden" style="border-bottom:3px solid var(--cream-2);">
+          <img src="Assets/local_products.png" alt="Green onion" class="w-full object-cover" style="height:160px; transition:transform .5s ease;">
+          <span class="absolute top-3 right-3 font-display text-xs font-semibold px-3 py-1 rounded-full" style="background:var(--sun);color:var(--brown); transform:rotate(-3deg);">FREE!</span>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-2xl">🧅</span>
+            <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Green Onion</h3>
+          </div>
+          <p class="text-xs text-[var(--brown)]/65 mb-3 leading-relaxed">Regrow from scraps in a glass of water! Zero cost, ready in 7 days.</p>
+          <div class="flex items-center justify-between text-xs pb-2 mb-2" style="border-bottom:1px dashed var(--cream-2);">
+            <span class="text-[var(--brown)]/55">Harvest time</span>
+            <span class="font-semibold text-[var(--moss-dark)]">7–14 days</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--brown)]/55">Difficulty</span>
+            <span class="font-display font-semibold px-2 py-0.5 rounded-full text-xs" style="background:#e8f5e9;color:var(--moss-dark);">Easiest!</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--sun);color:var(--brown);">Free to grow</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cucumber -->
+      <article class="produce-card" data-category="veggie" id="card-cucumber" onclick="addToList('Cucumber')">
+        <div class="relative overflow-hidden" style="border-bottom:3px solid var(--cream-2);">
+          <img src="Assets/local_products.png" alt="Cucumber" class="w-full object-cover" style="height:160px; transition:transform .5s ease;">
+          <span class="absolute top-3 right-3 font-display text-xs font-semibold px-3 py-1 rounded-full" style="background:var(--moss);color:white; transform:rotate(-3deg);">All Seasons</span>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-2xl">🥒</span>
+            <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Cucumber</h3>
+          </div>
+          <p class="text-xs text-[var(--brown)]/65 mb-3 leading-relaxed">Great climber for balconies — train it up a railing to maximize small spaces.</p>
+          <div class="flex items-center justify-between text-xs pb-2 mb-2" style="border-bottom:1px dashed var(--cream-2);">
+            <span class="text-[var(--brown)]/55">Harvest time</span>
+            <span class="font-semibold text-[var(--moss-dark)]">50–70 days</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--brown)]/55">Difficulty</span>
+            <span class="font-display font-semibold px-2 py-0.5 rounded-full text-xs" style="background:#fff3cd;color:#7d5a00;">Medium</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--cream-2);color:var(--brown);">Space Efficient</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Jasmine Rice -->
+      <article class="produce-card" data-category="grain" id="card-rice" onclick="addToList('Jasmine Rice')">
+        <div class="relative overflow-hidden" style="border-bottom:3px solid var(--cream-2);">
+          <img src="Assets/local_products.png" alt="Jasmine rice" class="w-full object-cover" style="height:160px; transition:transform .5s ease;">
+          <span class="absolute top-3 right-3 font-display text-xs font-semibold px-3 py-1 rounded-full" style="background:var(--terracotta);color:white; transform:rotate(-3deg);">Buy Local</span>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-2xl">🌾</span>
+            <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Jasmine Rice</h3>
+          </div>
+          <p class="text-xs text-[var(--brown)]/65 mb-3 leading-relaxed">Support local farmers! Fresh-milled jasmine rice is on another level compared to store-bought.</p>
+          <div class="flex items-center justify-between text-xs pb-2 mb-2" style="border-bottom:1px dashed var(--cream-2);">
+            <span class="text-[var(--brown)]/55">Best approach</span>
+            <span class="font-semibold text-[var(--moss-dark)]">Buy Local</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--brown)]/55">Type</span>
+            <span class="font-semibold text-[var(--moss-dark)]">Heritage Grain</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--terracotta);color:white;">Support Farms</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="text-center mt-6 text-sm text-[var(--brown)]/55 scroll-fade">
+      👆 Tap any card to add it to your garden list!
+    </p>
+  </div>
+</section>
+
+<!-- ================================================
+     BUY LOCAL CTA
+     ================================================ -->
+<section class="py-20 px-5 grain" style="background:linear-gradient(160deg,#F3C6B4,#EBA084);">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="scroll-fade">
+        <p class="font-display uppercase tracking-widest text-sm mb-3" style="color:var(--terracotta-dark);">🏪 Support Local</p>
+        <h2 class="font-display font-semibold text-3xl md:text-4xl text-[var(--brown)] mb-4">Can't Grow? Buy Local!</h2>
+        <p class="text-[var(--brown)]/80 text-lg leading-relaxed">
+          Not everyone has space to grow — and that's totally fine! Buying local means fresher food, more money for your community, and way less packaging waste.
+        </p>
+      </div>
+      <div class="text-center scroll-fade" style="animation-delay:.15s">
+        <div class="text-8xl mb-5" style="animation:sprout-idle 3s ease-in-out infinite;">🧺</div>
+        <a href="community.html#kits" class="btn-bubble btn-terra font-semibold px-7 py-3 text-base">
+          🛒 Explore Local Farm Boxes
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="py-14 px-5" style="background:var(--brown);">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <div class="md:col-span-2">
+        <p class="font-display text-2xl text-[var(--sun)] mb-2">🌱 GrowLocal</p>
+        <p class="text-sm text-white/65 leading-relaxed max-w-xs">Empowering the next generation of home farmers and local food supporters.</p>
+        <div class="flex gap-3 mt-4">
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">📸</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">🎵</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">▶️</a>
+        </div>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Pages</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="index.html"     class="hover:text-white transition-colors">🏠 Home</a></li>
+          <li><a href="grow.html"      class="hover:text-white transition-colors">🌱 Grow Guide</a></li>
+          <li><a href="produce.html"   class="hover:text-white transition-colors">🥬 Local Produce</a></li>
+          <li><a href="community.html" class="hover:text-white transition-colors">👥 Community</a></li>
+          <li><a href="quiz.html"      class="hover:text-white transition-colors">🎯 Plant Quiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Filter By</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><button onclick="filterProduce('herb')"   class="hover:text-white transition-colors text-left">🌿 Herbs</button></li>
+          <li><button onclick="filterProduce('veggie')" class="hover:text-white transition-colors text-left">🥦 Vegetables</button></li>
+          <li><button onclick="filterProduce('fruit')"  class="hover:text-white transition-colors text-left">🍅 Fruits</button></li>
+          <li><button onclick="filterProduce('grain')"  class="hover:text-white transition-colors text-left">🌾 Grains</button></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Company</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="about.html"   class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/15 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/40">
+      <span>© 2025 GrowLocal. Made with 🌱 for young farmers everywhere.</span>
+      <span>Grow Fresh · Live Better · Buy Local</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toastContainer" aria-live="polite"></div>
+
+<script src="js/cart.js"></script>
+<script>
+/* Filter */
+function filterProduce(cat){
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+  applyFilter(cat);
+  document.getElementById('filter').scrollIntoView({behavior:'smooth'});
+}
+
+function applyFilter(cat){
+  document.querySelectorAll('#produceGrid [data-category]').forEach(card => {
+    const show = cat === 'all' || card.dataset.category === cat;
+    card.classList.toggle('hidden', !show);
+    if(show){ card.style.animation='none'; void card.offsetWidth; card.style.animation=''; }
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter(btn.dataset.filter);
+  });
+});
+
+/* Hover image zoom */
+document.querySelectorAll('.produce-card img').forEach(img => {
+  img.parentElement.parentElement.addEventListener('mouseenter', ()=> img.style.transform='scale(1.06)');
+  img.parentElement.parentElement.addEventListener('mouseleave', ()=> img.style.transform='scale(1)');
+});
+
+/* Add to list */
+function addToList(name){ 
+  const itemsMap = {
+    'Holy Basil': { id: 'holy-basil', price: 2.50, emoji: '🌿' },
+    'Chili Pepper': { id: 'chili-pepper', price: 1.80, emoji: '🌶️' },
+    'Morning Glory': { id: 'morning-glory', price: 1.20, emoji: '🥬' },
+    'Cherry Tomato': { id: 'cherry-tomato', price: 3.00, emoji: '🍅' },
+    'Green Onion': { id: 'green-onion', price: 0.50, emoji: '🧅' },
+    'Lemongrass': { id: 'lemongrass', price: 1.50, emoji: '🍃' },
+    'Cucumber': { id: 'cucumber', price: 2.00, emoji: '🥒' },
+    'Jasmine Rice': { id: 'jasmine-rice', price: 5.00, emoji: '🌾' }
+  };
+  const item = itemsMap[name] || { id: name.toLowerCase().replace(/\s+/g, '-'), price: 2.00, emoji: '🌱' };
+  addToCart(item.id, name, item.price, item.emoji);
+}
+
+/* Scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view'); }), {threshold:0.1});
+document.querySelectorAll('.scroll-fade').forEach(el => io.observe(el));
+
+/* Back to top */
+const btt = document.getElementById('backToTop');
+window.addEventListener('scroll', () => btt.classList.toggle('visible', window.scrollY > 300), {passive:true});
+
+/* Toast */
+window.showToast = function(msg, dur=3200){
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div'); t.className='toast-farm'; t.textContent=msg;
+  c.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),400); }, dur);
+};
+</script>
+</body>
+</html>

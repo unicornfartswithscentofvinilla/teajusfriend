@@ -1,0 +1,153 @@
+/* =====================================================
+   GrowLocal — animations.css
+   All @keyframes & animation utility classes
+   ===================================================== */
+
+/* ---- Entrance Animations ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ---- Looping Animations ---- */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes floatRotate {
+  0%   { transform: translateY(0px) rotate(-3deg); }
+  50%  { transform: translateY(-10px) rotate(4deg); }
+  100% { transform: translateY(0px) rotate(-3deg); }
+}
+
+@keyframes sunSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes sunSpinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  40%       { transform: translateY(-14px); }
+  60%       { transform: translateY(-7px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50%       { transform: rotate(4deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.06); }
+}
+
+@keyframes leafDrift {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-90vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(-120px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  to   { transform: translateX(110vw); opacity: 0; }
+}
+
+@keyframes worm {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(10px); }
+}
+
+/* ---- Hero decorative blobs (replaced with organic shapes) ---- */
+@keyframes morphBlob {
+  0%   { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50%  { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+/* ---- Utility animation classes ---- */
+.anim-float       { animation: float 4s ease-in-out infinite; }
+.anim-float-slow  { animation: float 6s ease-in-out infinite; }
+.anim-bounce      { animation: bounce 1.6s ease-in-out infinite; }
+.anim-wiggle      { animation: wiggle 2.5s ease-in-out infinite; }
+.anim-pulse       { animation: pulse 2s ease-in-out infinite; }
+.anim-spin-slow   { animation: sunSpinSlow 20s linear infinite; }
+.anim-float-rot   { animation: floatRotate 5s ease-in-out infinite; }
+
+/* Delay helpers */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+
+/* ---- Scroll Reveal (JS-toggled) ---- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-36px);
+}
+[data-reveal="left"].revealed {
+  transform: translateX(0);
+}
+
+[data-reveal="right"] {
+  transform: translateX(36px);
+}
+[data-reveal="right"].revealed {
+  transform: translateX(0);
+}
+
+[data-reveal="pop"] {
+  transform: scale(0.85);
+}
+[data-reveal="pop"].revealed {
+  transform: scale(1);
+}
+
+/* ---- Hero entrance ---- */
+.hero-enter-1 { animation: fadeUp 0.6s 0.1s ease both; }
+.hero-enter-2 { animation: fadeUp 0.6s 0.25s ease both; }
+.hero-enter-3 { animation: fadeUp 0.6s 0.4s ease both; }
+.hero-enter-4 { animation: fadeUp 0.6s 0.55s ease both; }
+.hero-enter-5 { animation: fadeUp 0.6s 0.7s ease both; }
+.hero-enter-img { animation: slideRight 0.7s 0.3s ease both; }

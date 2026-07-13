@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — GrowLocal</title>
+<meta name="description" content="Learn about our mission to empower the next generation of home growers and local food supporters.">
+<meta name="theme-color" content="#4B7A4E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/farm-theme.css">
+</head>
+<body class="field-texture min-h-screen flex flex-col">
+
+<!-- ================================================
+     HEADER
+     ================================================ -->
+<header class="sticky top-0 z-50 backdrop-blur-sm border-b-4 border-[var(--moss)] bg-[var(--cream)]/95">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
+    <a href="index.html" class="flex items-center gap-2">
+      <span class="text-3xl">🌱</span>
+      <span class="font-display text-xl font-semibold text-[var(--moss-dark)]">GrowLocal</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-5 font-display text-[15px] text-[var(--brown)]">
+      <a href="grow.html"      class="hover:text-[var(--terracotta)] transition-colors">Grow Guide</a>
+      <a href="produce.html"   class="hover:text-[var(--terracotta)] transition-colors">Local Produce</a>
+      <a href="community.html" class="hover:text-[var(--terracotta)] transition-colors">Community</a>
+      <a href="about.html"     class="text-[var(--moss-dark)] font-semibold border-b-2 border-[var(--moss)] pb-1">About</a>
+      <a href="contact.html"   class="hover:text-[var(--terracotta)] transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="login.html" class="hover:text-[var(--terracotta)] font-display text-[15px] text-[var(--brown)] font-semibold">Login</a>
+      <a href="cart.html" class="text-2xl hover:text-[var(--terracotta)] transition-colors relative" aria-label="Cart">
+        🧺
+        <span id="cartCountGlobal" class="absolute -top-2 -right-2 bg-[var(--terracotta)] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+      </a>
+      <a href="quiz.html" class="btn-bubble btn-terra font-semibold px-5 py-2 text-sm hidden sm:inline-flex">🎯 Find My Plant</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================
+     PAGE HEADER
+     ================================================ -->
+<section class="page-header-strip text-center" style="background:linear-gradient(160deg,#B7DDBB 0%,#E8F5E9 65%,var(--cream) 100%);">
+  <div class="max-w-3xl mx-auto scroll-fade">
+    <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-3">🌻 Our Story</p>
+    <h1 class="font-display font-semibold text-[var(--moss-dark)] leading-tight mb-4" style="font-size:clamp(2.2rem,5vw,3.6rem);">
+      From a Single Seed to a <span style="color:var(--terracotta)">Growing Community!</span>
+    </h1>
+    <p class="text-[var(--brown)]/75 text-lg leading-relaxed">
+      GrowLocal was born in a college dorm room with a simple dream: make home farming easy, fun, and accessible to teenagers and young adults everywhere.
+    </p>
+  </div>
+</section>
+
+<!-- Hill -->
+<div style="line-height:0;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:50px;display:block;background:transparent;">
+    <path d="M0,30 C300,70 700,0 1100,40 C1280,55 1380,20 1440,30 L1440,60 L0,60 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ================================================
+     OUR MISSION & VALUES
+     ================================================ -->
+<main class="flex-1 py-16 px-5" style="background:var(--cream);">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+      <div class="scroll-fade">
+        <h2 class="font-display font-semibold text-3xl text-[var(--moss-dark)] mb-4">Our Green Philosophy 🌿</h2>
+        <p class="text-[var(--brown)]/80 leading-relaxed mb-4 text-base">
+          We believe you don't need a huge backyard or expensive gear to grow food. In fact, some of the best gardens sit on tiny balcony ledges and kitchen windowsills!
+        </p>
+        <p class="text-[var(--brown)]/80 leading-relaxed text-base">
+          By encouraging home growing and connecting young shoppers with local farmers, we help save the planet from carbon emissions, minimize plastic packaging waste, and feed communities healthier meals.
+        </p>
+      </div>
+      <div class="scroll-fade flex justify-center" style="animation-delay:.15s">
+        <div class="text-[10rem] block leading-none select-none" style="animation:sprout-idle 4s ease-in-out infinite;">🌻</div>
+      </div>
+    </div>
+
+    <!-- Core Values Cards -->
+    <div class="text-center mb-10 scroll-fade">
+      <h3 class="font-display font-semibold text-2xl text-[var(--moss-dark)]">What We Stand For</h3>
+      <p class="text-[var(--brown)]/60 text-sm mt-1">Our core values guide everything we do</p>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6 mb-16">
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.08);">
+        <div class="text-4xl mb-4">💚</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Simplicity First</h4>
+        <p class="text-xs text-[var(--brown)]/70 leading-relaxed">We keep our grow guides simple. No confusing jargon, no overcomplication — just basic steps with visual wins.</p>
+      </div>
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.08); animation-delay:.1s">
+        <div class="text-4xl mb-4">🚜</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Locally Rooted</h4>
+        <p class="text-xs text-[var(--brown)]/70 leading-relaxed">We direct 100% of our market support to local independent farmers, helping keep the community economy strong.</p>
+      </div>
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.08); animation-delay:.2s">
+        <div class="text-4xl mb-4">⚡</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Eco-Conscious</h4>
+        <p class="text-xs text-[var(--brown)]/70 leading-relaxed">Every local purchase cuts down carbon footprints from long-haul trucks. Less transit = fresher food for you.</p>
+      </div>
+    </div>
+
+    <!-- Cute cartoon team section -->
+    <div class="bg-white rounded-[32px] p-8 md:p-10 shadow-lg text-center scroll-fade">
+      <h3 class="font-display font-semibold text-2xl text-[var(--moss-dark)] mb-6">Our Mascot & Guide</h3>
+      <div class="max-w-md mx-auto flex flex-col items-center">
+        <div class="text-7xl mb-4 p-4 bg-[var(--cream-2)] rounded-full w-24 h-24 flex items-center justify-center" style="animation: sprout-idle 2.6s ease-in-out infinite;">🌱</div>
+        <h4 class="font-display font-semibold text-xl text-[var(--terracotta-dark)] mb-2">Sprout</h4>
+        <p class="text-sm text-[var(--brown)]/70 leading-relaxed mb-6">
+          Sprout is our cartoon helper who loves clean water, warm sun, and fresh soil. You'll see Sprout guiding you on the homepage, cheerleading you in the quiz, and tracking your weekly progress in the Digital Garden!
+        </p>
+        <a href="quiz.html" class="btn-bubble btn-terra font-semibold px-6 py-2.5 text-sm">Meet Sprout in the Quiz</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="py-14 px-5" style="background:var(--brown);">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <div class="md:col-span-2">
+        <p class="font-display text-2xl text-[var(--sun)] mb-2">🌱 GrowLocal</p>
+        <p class="text-sm text-white/65 leading-relaxed max-w-xs">Empowering the next generation of home farmers and local food supporters.</p>
+        <div class="flex gap-3 mt-4">
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">📸</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">🎵</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">▶️</a>
+        </div>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Pages</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="index.html"     class="hover:text-white transition-colors">🏠 Home</a></li>
+          <li><a href="grow.html"      class="hover:text-white transition-colors">🌱 Grow Guide</a></li>
+          <li><a href="produce.html"   class="hover:text-white transition-colors">🥬 Local Produce</a></li>
+          <li><a href="community.html" class="hover:text-white transition-colors">👥 Community</a></li>
+          <li><a href="quiz.html"      class="hover:text-white transition-colors">🎯 Plant Quiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Company</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="about.html"   class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/15 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/40">
+      <span>© 2025 GrowLocal. Made with 🌱 for young farmers everywhere.</span>
+      <span>Grow Fresh · Live Better · Buy Local</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toastContainer" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/cart.js"></script>
+<script>
+/* Scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view'); }), {threshold:0.12});
+document.querySelectorAll('.scroll-fade').forEach(el => io.observe(el));
+
+/* Back to top */
+const btt = document.getElementById('backToTop');
+if (btt) {
+  window.addEventListener('scroll', () => btt.classList.toggle('visible', window.scrollY > 300), {passive:true});
+}
+</script>
+</body>
+</html>

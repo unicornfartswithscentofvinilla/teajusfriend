@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowLocal — Grow Big, Shop Local!</title>
+<meta name="description" content="GrowLocal helps teenagers and young adults start home farming and support local produce. Fun, easy, and totally worth it!">
+<meta name="theme-color" content="#4B7A4E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- GrowLocal Theme -->
+<link rel="stylesheet" href="css/farm-theme.css">
+</head>
+<body class="field-texture">
+
+<!-- ================================================
+     HEADER
+     ================================================ -->
+<header class="sticky top-0 z-50 bg-[var(--cream)]/95 backdrop-blur-sm border-b-4 border-[var(--moss)]">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
+    <a href="index.html" class="flex items-center gap-2 no-underline">
+      <span class="text-3xl">🌱</span>
+      <span class="font-display text-xl font-semibold text-[var(--moss-dark)]">GrowLocal</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-5 font-display text-[15px] text-[var(--brown)]">
+      <a href="grow.html"      class="hover:text-[var(--terracotta)] transition-colors">Grow Guide</a>
+      <a href="produce.html"   class="hover:text-[var(--terracotta)] transition-colors">Local Produce</a>
+      <a href="community.html" class="hover:text-[var(--terracotta)] transition-colors">Community</a>
+      <a href="about.html"     class="hover:text-[var(--terracotta)] transition-colors">About</a>
+      <a href="contact.html"   class="hover:text-[var(--terracotta)] transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="login.html" class="hover:text-[var(--terracotta)] font-display text-[15px] text-[var(--brown)] font-semibold">Login</a>
+      <a href="cart.html" class="text-2xl hover:text-[var(--terracotta)] transition-colors relative" aria-label="Cart">
+        🧺
+        <span id="cartCountGlobal" class="absolute -top-2 -right-2 bg-[var(--terracotta)] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+      </a>
+      <a href="quiz.html" class="btn-bubble btn-terra font-semibold px-5 py-2 text-sm hidden sm:inline-flex">🎯 Find My Plant</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================
+     HERO
+     ================================================ -->
+<section class="relative overflow-hidden pt-16 pb-36 px-5"
+         style="background:linear-gradient(180deg,#DDEEDB 0%, var(--cream) 72%);">
+
+  <!-- Animated clouds -->
+  <div class="cloud" style="top:50px; left:5%; width:72px; height:26px;"></div>
+  <div class="cloud" style="top:100px; left:58%; width:104px; height:36px; animation-delay:-14s;"></div>
+  <div class="cloud" style="top:36px; left:82%; width:58px; height:22px; animation-delay:-28s;"></div>
+
+  <div class="max-w-6xl mx-auto relative z-10 text-center scroll-fade">
+    <p class="font-display text-[var(--terracotta-dark)] tracking-widest uppercase text-sm mb-3">
+      For Teens &amp; Young Adults
+    </p>
+    <h1 class="font-display font-semibold text-[var(--moss-dark)] leading-none"
+        style="font-size:clamp(2.4rem,7vw,5rem); text-shadow:4px 4px 0 rgba(0,0,0,0.06);">
+      Grow Fresh.<br class="md:hidden"> <span style="color:var(--terracotta)">Live Better.</span><br class="md:hidden"> Buy Local!
+    </h1>
+    <p class="max-w-xl mx-auto mt-5 text-lg text-[var(--brown)]/80 font-medium">
+      Skip the grocery drama. Start growing your own food at home and support local farmers in your community. Easier than you think — and way more satisfying. 🥬
+    </p>
+
+    <!-- Stats bar -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 mb-8 max-w-4xl mx-auto">
+      <div class="bg-white/80 backdrop-blur rounded-2xl px-6 py-3 shadow-sm text-center">
+        <div class="font-display text-2xl font-semibold text-[var(--moss-dark)]" data-count="12000" data-suffix="+">0+</div>
+        <div class="text-xs text-[var(--brown)]/60 uppercase tracking-wider mt-0.5">Young Growers</div>
+      </div>
+      <div class="bg-white/80 backdrop-blur rounded-2xl px-6 py-3 shadow-sm text-center">
+        <div class="font-display text-2xl font-semibold text-[var(--terracotta)]" data-count="340" data-suffix="+">0+</div>
+        <div class="text-xs text-[var(--brown)]/60 uppercase tracking-wider mt-0.5">Local Farms</div>
+      </div>
+      <div class="bg-white/80 backdrop-blur rounded-2xl px-6 py-3 shadow-sm text-center">
+        <div class="font-display text-2xl font-semibold text-[var(--sun-dark)]" data-count="5200" data-suffix="kg">0kg</div>
+        <div class="text-xs text-[var(--brown)]/60 uppercase tracking-wider mt-0.5">Produce Grown</div>
+      </div>
+      <div class="bg-white/80 backdrop-blur rounded-2xl px-6 py-3 shadow-sm text-center">
+        <div class="font-display text-2xl font-semibold" style="color:var(--leaf);" data-count="180" data-suffix="t">0t</div>
+        <div class="text-xs text-[var(--brown)]/60 uppercase tracking-wider mt-0.5">CO₂ Saved</div>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="grow.html" class="btn-bubble btn-terra font-semibold text-lg px-8 py-3">
+        🌱 Start Growing
+      </a>
+      <a href="produce.html" class="btn-bubble btn-sun font-semibold text-lg px-8 py-3">
+        🥕 Explore Local Produce
+      </a>
+    </div>
+  </div>
+
+  <!-- Sprout mascot + speech bubble -->
+  <div id="sproutWrap" class="absolute bottom-10 right-5 md:right-12 flex items-end gap-3 z-20">
+    <div id="speechBubble" class="speech-bubble hidden md:block bg-white rounded-2xl px-4 py-3 max-w-[220px] shadow-lg text-sm font-semibold text-[var(--brown)] relative">
+      Hey friend! Want to grow your own garden or find yummy local food? 🌿
+      <button onclick="dismissSprout()" class="absolute -top-2 -right-2 bg-[var(--moss)] text-white rounded-full w-6 h-6 text-xs flex items-center justify-center">✕</button>
+    </div>
+    <div class="sprout-bounce text-6xl md:text-7xl select-none cursor-pointer" onclick="toggleSprout()" title="Hi, I'm Sprout!">🌱</div>
+  </div>
+
+  <!-- Hill SVG divider -->
+  <div class="hero-hill">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="width:100%;height:70px;display:block;">
+      <path d="M0,60 C240,110 480,10 720,45 C960,80 1200,20 1440,55 L1440,100 L0,100 Z" fill="var(--cream)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ================================================
+     THE FARM MAP — 4 destination tiles
+     ================================================ -->
+<section id="map" class="relative max-w-6xl mx-auto px-5 py-20 grain">
+  <div class="text-center mb-12 scroll-fade">
+    <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-2">Pick your path</p>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl text-[var(--moss-dark)]">The Farm-to-Table Map</h2>
+    <p class="text-[var(--brown)]/70 mt-2">Tap a tile to explore — like navigating a cozy farm game!</p>
+  </div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Greenhouse -->
+    <a href="grow.html" class="tile p-7 text-center" style="background:linear-gradient(160deg,#B7DDBB,#8FC395);" id="tile-grow">
+      <div class="text-6xl mb-3">🏡</div>
+      <h3 class="font-display font-semibold text-xl text-[var(--moss-dark)]">The Greenhouse</h3>
+      <p class="text-sm text-[var(--brown)]/80 mt-1">5-step grow guide &amp; beginner tips</p>
+    </a>
+    <!-- Market -->
+    <a href="produce.html" class="tile p-7 text-center" style="background:linear-gradient(160deg,#F6D9A6,#F0C177);" id="tile-produce">
+      <div class="text-6xl mb-3">🧺</div>
+      <h3 class="font-display font-semibold text-xl text-[var(--terracotta-dark)]">The Market Stall</h3>
+      <p class="text-sm text-[var(--brown)]/80 mt-1">Local produce spotlight &amp; seasonal picks</p>
+    </a>
+    <!-- Community -->
+    <a href="community.html" class="tile p-7 text-center" style="background:linear-gradient(160deg,#F3C6B4,#EBA084);" id="tile-community">
+      <div class="text-6xl mb-3">👥</div>
+      <h3 class="font-display font-semibold text-xl text-[var(--terracotta-dark)]">The Community</h3>
+      <p class="text-sm text-[var(--brown)]/80 mt-1">Stories, starter kits &amp; the newsletter</p>
+    </a>
+    <!-- Quiz -->
+    <a href="quiz.html" class="tile p-7 text-center" style="background:linear-gradient(160deg,#C9E4F5,#8ECFE8);" id="tile-quiz">
+      <div class="text-6xl mb-3">🎯</div>
+      <h3 class="font-display font-semibold text-xl" style="color:#1a6080;">Plant Quiz</h3>
+      <p class="text-sm text-[var(--brown)]/80 mt-1">Find your perfect first plant in 2 minutes!</p>
+    </a>
+  </div>
+</section>
+
+<!-- Hill divider (flipped) -->
+<div style="line-height:0; background:var(--cream-2);">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:50px;display:block;">
+    <path d="M0,30 C300,60 600,0 900,30 C1100,50 1300,15 1440,30 L1440,0 L0,0 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ================================================
+     PRODUCE CAROUSEL
+     ================================================ -->
+<section id="showcase" class="relative py-20 px-5" style="background:var(--cream-2);">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-10 scroll-fade">
+      <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-2">Imperfect & Tasty</p>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl text-[var(--moss-dark)]">The "Lovably Lumpy" Spotlight</h2>
+      <p class="text-[var(--brown)]/70 mt-2">Tap any card to add it to your garden list!</p>
+    </div>
+
+    <div class="relative">
+      <div class="overflow-hidden rounded-3xl" id="carouselWrapper">
+        <div id="carouselTrack" class="carousel-track flex">
+
+          <div class="carousel-card px-3">
+            <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow"
+                 onclick="addToList('Holy Basil')">
+              <span class="badge-lumpy absolute -top-3 -left-3 bg-[var(--leaf)] text-white px-3 py-1 rounded-full text-xs font-semibold" style="transform:rotate(-6deg);">Year-round</span>
+              <div class="text-6xl mb-4">🌿</div>
+              <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Holy Basil</h3>
+              <p class="text-sm text-[var(--brown)]/70 mt-1">The #1 herb for beginners. Harvest in 30 days!</p>
+              <div class="flex justify-center gap-2 mt-3">
+                <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Easy</span>
+                <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-3 py-1 rounded-full">Indoors OK</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-card px-3">
+            <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow relative"
+                 onclick="addToList('Chili Pepper')">
+              <span class="badge-lumpy absolute -top-3 -left-3 bg-[var(--terracotta)] text-white px-3 py-1 rounded-full text-xs font-semibold">High Yield</span>
+              <div class="text-6xl mb-4">🌶️</div>
+              <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Chili Pepper</h3>
+              <p class="text-sm text-[var(--brown)]/70 mt-1">One plant = hundreds of chilies per season!</p>
+              <div class="flex justify-center gap-2 mt-3">
+                <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Easy</span>
+                <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full">Balcony</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-card px-3">
+            <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow relative"
+                 onclick="addToList('Morning Glory')">
+              <span class="badge-lumpy absolute -top-3 -left-3 bg-[var(--sun)] text-[var(--brown)] px-3 py-1 rounded-full text-xs font-semibold">Fastest!</span>
+              <div class="text-6xl mb-4">🥬</div>
+              <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Morning Glory</h3>
+              <p class="text-sm text-[var(--brown)]/70 mt-1">Seed to harvest in just 3 weeks!</p>
+              <div class="flex justify-center gap-2 mt-3">
+                <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Beginner</span>
+                <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-3 py-1 rounded-full">Iron-rich</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-card px-3">
+            <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow relative"
+                 onclick="addToList('Cherry Tomato')">
+              <div class="text-6xl mb-4">🍅</div>
+              <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Cherry Tomato</h3>
+              <p class="text-sm text-[var(--brown)]/70 mt-1">Up to 500 fruits per season from one pot!</p>
+              <div class="flex justify-center gap-2 mt-3">
+                <span class="bg-orange-100 text-orange-700 text-xs font-semibold px-3 py-1 rounded-full">Medium</span>
+                <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Pot Friendly</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-card px-3">
+            <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow relative"
+                 onclick="addToList('Green Onion')">
+              <span class="badge-lumpy absolute -top-3 -left-3 bg-[var(--sun)] text-[var(--brown)] px-3 py-1 rounded-full text-xs font-semibold">FREE!</span>
+              <div class="text-6xl mb-4">🧅</div>
+              <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Green Onion</h3>
+              <p class="text-sm text-[var(--brown)]/70 mt-1">Regrow from scraps in a glass of water!</p>
+              <div class="flex justify-center gap-2 mt-3">
+                <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Zero Cost</span>
+                <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full">7–14 days</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-card px-3">
+            <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow relative"
+                 onclick="addToList('Lemongrass')">
+              <div class="text-6xl mb-4">🍃</div>
+              <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Lemongrass</h3>
+              <p class="text-sm text-[var(--brown)]/70 mt-1">Plant once, harvest forever. Repels mosquitoes!</p>
+              <div class="flex justify-center gap-2 mt-3">
+                <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Perennial</span>
+                <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-3 py-1 rounded-full">Aromatic</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <button onclick="slideCarousel(-1)" class="btn-bubble btn-white absolute left-0 md:-left-6 top-1/2 -translate-y-1/2 w-11 h-11 justify-center text-xl !rounded-full shadow-lg" aria-label="Previous">‹</button>
+      <button onclick="slideCarousel(1)"  class="btn-bubble btn-white absolute right-0 md:-right-6 top-1/2 -translate-y-1/2 w-11 h-11 justify-center text-xl !rounded-full shadow-lg" aria-label="Next">›</button>
+    </div>
+    <div id="carouselDots" class="flex justify-center gap-2 mt-6"></div>
+
+    <div class="text-center mt-8">
+      <a href="produce.html" class="btn-bubble btn-moss font-semibold px-7 py-3">See All Local Produce →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Hill divider -->
+<div style="line-height:0; background:var(--cream);">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:50px;display:block;">
+    <path d="M0,30 C300,0 700,60 1100,20 C1250,10 1360,40 1440,30 L1440,60 L0,60 Z" fill="var(--cream-2)"/>
+  </svg>
+</div>
+
+<!-- ================================================
+     PLANT OF THE WEEK
+     ================================================ -->
+<section id="plant-week" class="relative py-20 px-5 grain">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-10 scroll-fade">
+      <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-2">🏆 Weekly Pick</p>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl text-[var(--moss-dark)]">Plant of the Week</h2>
+      <p class="text-[var(--brown)]/70 mt-2">Our top recommended starter plant this week — chosen for the season!</p>
+    </div>
+
+    <div class="bg-white rounded-[32px] shadow-xl p-8 md:p-12 scroll-fade" style="box-shadow:0 12px 0 rgba(0,0,0,0.10);">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="text-center">
+          <div id="potwEmoji" class="text-9xl block mb-4" style="animation: sprout-idle 3s ease-in-out infinite; display:inline-block; transform-origin:bottom center;">🌿</div>
+          <div class="inline-flex bg-[var(--sun)] text-[var(--brown)] font-display font-semibold px-4 py-1.5 rounded-full text-sm"
+               style="box-shadow:0 4px 0 rgba(0,0,0,0.12);">
+            🌱 Featured Plant
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display font-semibold text-3xl text-[var(--moss-dark)] mb-1" id="potwName">Holy Basil</h3>
+          <p class="text-[var(--brown)]/70 mb-5 leading-relaxed" id="potwDesc">
+            Rich in antioxidants and essential for home cooking. The #1 herb every beginner should start with — grows fast and smells incredible!
+          </p>
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-[var(--cream-2)] rounded-2xl p-3 text-center">
+              <div class="font-display font-semibold text-[var(--moss-dark)]" id="potwDiff">Easy</div>
+              <div class="text-xs text-[var(--brown)]/60 uppercase tracking-wider mt-0.5">Difficulty</div>
+            </div>
+            <div class="bg-[var(--cream-2)] rounded-2xl p-3 text-center">
+              <div class="font-display font-semibold text-[var(--moss-dark)]" id="potwDays">30–45 days</div>
+              <div class="text-xs text-[var(--brown)]/60 uppercase tracking-wider mt-0.5">To Harvest</div>
+            </div>
+            <div class="bg-[var(--cream-2)] rounded-2xl p-3 text-center">
+              <div class="font-display font-semibold text-[var(--moss-dark)]" id="potwWater">Daily</div>
+              <div class="text-xs text-[var(--brown)]/60 uppercase tracking-wider mt-0.5">Watering</div>
+            </div>
+          </div>
+          <div class="flex gap-3 flex-wrap">
+            <a href="grow.html" class="btn-bubble btn-moss font-semibold px-6 py-2.5">🌱 Grow This Plant</a>
+            <a href="quiz.html" class="btn-bubble btn-outline font-semibold px-6 py-2.5">🎯 Not Sure? Take Quiz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     WHY GROWLOCAL — 4 benefit cards
+     ================================================ -->
+<section id="why" class="py-20 px-5" style="background:var(--cream-2);">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12 scroll-fade">
+      <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-2">💡 Why It Matters</p>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl text-[var(--moss-dark)]">4 Reasons to Start Growing Today</h2>
+      <p class="text-[var(--brown)]/70 mt-2 max-w-xl mx-auto">Home farming isn't just a hobby — it's a lifestyle upgrade for your wallet, health, and the planet.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.09); border-top:6px solid var(--moss);">
+        <div class="text-4xl mb-4">🥗</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Eat Fresher Food</h4>
+        <p class="text-sm text-[var(--brown)]/70 leading-relaxed">Home-grown veggies have more vitamins and zero pesticides. You know exactly what's on your plate.</p>
+      </div>
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.09); border-top:6px solid var(--sun); animation-delay:.1s">
+        <div class="text-4xl mb-4">💸</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Save Money</h4>
+        <p class="text-sm text-[var(--brown)]/70 leading-relaxed">Seeds cost less than a coffee. A tiny balcony garden can save you thousands a year on groceries.</p>
+      </div>
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.09); border-top:6px solid var(--terracotta); animation-delay:.2s">
+        <div class="text-4xl mb-4">🌍</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Protect the Planet</h4>
+        <p class="text-sm text-[var(--brown)]/70 leading-relaxed">Every plant you grow cuts food miles and packaging waste. Small gardens = big environmental impact.</p>
+      </div>
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.09); border-top:6px solid #5BB8F0; animation-delay:.3s">
+        <div class="text-4xl mb-4">🧘</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Boost Your Mood</h4>
+        <p class="text-sm text-[var(--brown)]/70 leading-relaxed">Studies show gardening reduces anxiety by up to 68%. The ultimate screen-free stress relief!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hill divider -->
+<div style="line-height:0;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:50px;display:block; background:var(--cream-2);">
+    <path d="M0,20 C400,70 900,-10 1440,35 L1440,60 L0,60 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ================================================
+     MY DIGITAL GARDEN — gamified grow journey
+     ================================================ -->
+<section id="garden" class="relative py-20 px-5 grain">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12 scroll-fade">
+      <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-2">🎮 Gamified Grow Journey</p>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl text-[var(--moss-dark)]">My Digital Garden</h2>
+      <p class="text-[var(--brown)]/70 mt-2 max-w-xl mx-auto">Follow the steps, grow your plant, earn your reward! A fun little preview of your growing journey.</p>
+    </div>
+
+    <div class="bg-white rounded-[32px] p-6 md:p-10" style="box-shadow:0 12px 0 rgba(0,0,0,0.10);">
+      <!-- Step dots -->
+      <div class="flex items-center justify-center gap-3 mb-8">
+        <div id="dot-0" class="step-dot active w-4 h-4 rounded-full border-2 border-[var(--sun)]"   style="background:var(--sun);"></div>
+        <div class="w-8 h-0.5 bg-[var(--cream-2)]"></div>
+        <div id="dot-1" class="step-dot w-4 h-4 rounded-full border-2 border-[var(--cream-2)]" style="background:var(--cream-2);"></div>
+        <div class="w-8 h-0.5 bg-[var(--cream-2)]"></div>
+        <div id="dot-2" class="step-dot w-4 h-4 rounded-full border-2 border-[var(--cream-2)]" style="background:var(--cream-2);"></div>
+        <div class="w-8 h-0.5 bg-[var(--cream-2)]"></div>
+        <div id="dot-3" class="step-dot w-4 h-4 rounded-full border-2 border-[var(--cream-2)]" style="background:var(--cream-2);"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <!-- Plant visual -->
+        <div class="flex flex-col items-center relative">
+          <div class="relative w-44 h-44 flex items-end justify-center">
+            <div id="confettiZone" class="absolute inset-0 pointer-events-none"></div>
+            <div id="plantEmoji" class="plant-stage text-8xl select-none">🌰</div>
+          </div>
+          <p id="plantLabel" class="font-display text-sm text-[var(--brown)]/60 mt-3 text-center">Seed kit — not yet activated</p>
+          <div class="w-full bg-[var(--cream-2)] rounded-full h-3 mt-3 overflow-hidden" id="waterProgressWrap" style="display:none;">
+            <div id="waterProgress" class="progress-fill bg-[var(--sun)] h-3 rounded-full" style="width:0%"></div>
+          </div>
+          <p id="waterCountLabel" class="text-xs text-[var(--brown)]/60 mt-1" style="display:none;"><span id="waterCount">0</span> / 4 weeks logged</p>
+        </div>
+
+        <!-- Controls -->
+        <div>
+          <!-- Step 0 -->
+          <div id="garden-step-0">
+            <p class="font-display font-semibold text-lg text-[var(--brown)] mb-2">Step 1 — Choose Your Plant</p>
+            <p class="text-sm text-[var(--brown)]/70 mb-5 leading-relaxed">Not sure where to start? Take our quick plant quiz — 5 questions, totally free. It'll match you to the perfect beginner plant!</p>
+            <div class="flex gap-3 flex-wrap">
+              <button onclick="gardenNext()" class="btn-bubble btn-terra font-semibold px-5 py-2.5 text-sm">🎯 Take the Quiz</button>
+              <button onclick="gardenNextSkip()" class="btn-bubble btn-outline font-semibold px-5 py-2.5 text-sm">Skip — I know my plant</button>
+            </div>
+          </div>
+
+          <!-- Step 1 -->
+          <div id="garden-step-1" class="hidden">
+            <p class="font-display font-semibold text-lg text-[var(--brown)] mb-2">Step 2 — Get Your Starter Kit</p>
+            <p class="text-sm text-[var(--brown)]/70 mb-5 leading-relaxed">Pick up a beginner kit from our Community page! Each kit comes with seeds, soil mix, and a care guide card. Perfect first step.</p>
+            <button onclick="gardenNext()" class="btn-bubble btn-moss font-semibold px-5 py-2.5 text-sm">🛠️ I've Got My Kit!</button>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="garden-step-2" class="hidden">
+            <p class="font-display font-semibold text-lg text-[var(--brown)] mb-2">Step 3–4 — Plant &amp; Water Weekly</p>
+            <p class="text-sm text-[var(--brown)]/70 mb-3 leading-relaxed">Your digital plant grows every time you log a watering! Check back weekly to see your progress.</p>
+            <button onclick="logWater()" class="btn-bubble btn-sun font-semibold px-5 py-2.5 text-sm">💧 I Watered It This Week!</button>
+          </div>
+
+          <!-- Step 3 - Reward -->
+          <div id="garden-step-3" class="hidden">
+            <p class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">🎉 Max Growth Unlocked!</p>
+            <p class="text-sm text-[var(--brown)]/70 mb-4 leading-relaxed">Your plant hit full growth! You've completed the growing challenge. Here's your reward:</p>
+            <div class="bg-[var(--cream-2)] border-2 border-dashed border-[var(--sun)] rounded-2xl px-5 py-4 text-center mb-4">
+              <p class="text-xs uppercase tracking-widest text-[var(--brown)]/60 mb-1">Achievement Unlocked</p>
+              <p class="font-display font-semibold text-2xl text-[var(--terracotta-dark)]">🌱 Home Farmer!</p>
+              <p class="text-xs text-[var(--brown)]/60 mt-1">Share your harvest on social &amp; inspire others</p>
+            </div>
+            <div class="flex gap-3 flex-wrap">
+              <a href="community.html" class="btn-bubble btn-moss font-semibold px-5 py-2.5 text-sm">👥 Join the Community</a>
+              <button onclick="resetGarden()" class="text-sm underline text-[var(--brown)]/50 hover:text-[var(--brown)]">Start a new plant</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="py-14 px-5" style="background:var(--moss-dark);">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <div class="md:col-span-2">
+        <p class="font-display text-2xl text-[var(--sun)] mb-2">🌱 GrowLocal</p>
+        <p class="text-sm text-white/70 leading-relaxed max-w-xs">Empowering the next generation of home farmers and local food supporters. Grow big, shop local!</p>
+        <div class="flex gap-3 mt-4">
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors" aria-label="Instagram">📸</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors" aria-label="TikTok">🎵</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors" aria-label="YouTube">▶️</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors" aria-label="Facebook">👥</a>
+        </div>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Pages</p>
+        <ul class="space-y-2 text-sm text-white/70">
+          <li><a href="index.html"     class="hover:text-white transition-colors">🏠 Home</a></li>
+          <li><a href="grow.html"      class="hover:text-white transition-colors">🌱 Grow Guide</a></li>
+          <li><a href="produce.html"   class="hover:text-white transition-colors">🥬 Local Produce</a></li>
+          <li><a href="community.html" class="hover:text-white transition-colors">👥 Community</a></li>
+          <li><a href="quiz.html"      class="hover:text-white transition-colors">🎯 Plant Quiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Company</p>
+        <ul class="space-y-2 text-sm text-white/70">
+          <li><a href="about.html"   class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Quick Tip 💡</p>
+        <p class="text-sm text-white/70 leading-relaxed">Green onion regrows from scraps in just 7 days in a glass of water. Try it right now!</p>
+        <a href="quiz.html" class="btn-bubble btn-sun font-semibold px-5 py-2 text-sm mt-4 inline-flex">Find My First Plant</a>
+      </div>
+    </div>
+    <div class="border-t border-white/15 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/45">
+      <span>© 2025 GrowLocal. Made with 🌱 for young farmers everywhere.</span>
+      <span>Grow Fresh · Live Better · Buy Local</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<!-- Toast -->
+<div id="toastContainer" aria-live="polite"></div>
+
+<!-- Bootstrap 5 JS (for navbar toggler) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+/* ---- Sprout Mascot ---- */
+function dismissSprout(){ document.getElementById('speechBubble').classList.add('hidden'); }
+function toggleSprout(){  document.getElementById('speechBubble').classList.toggle('hidden'); }
+
+/* ---- Carousel ---- */
+const carouselTrack = document.getElementById('carouselTrack');
+const carouselCards = document.querySelectorAll('.carousel-card');
+const dotsWrap      = document.getElementById('carouselDots');
+let   carouselIdx   = 0;
+
+function cardsPerView(){ return window.innerWidth >= 768 ? 3 : 1; }
+function maxIdx(){ return Math.max(0, carouselCards.length - cardsPerView()); }
+
+function buildDots(){
+  dotsWrap.innerHTML = '';
+  for(let i = 0; i <= maxIdx(); i++){
+    const d = document.createElement('button');
+    d.className = 'w-2.5 h-2.5 rounded-full transition-colors ' + (i === carouselIdx ? 'bg-[var(--terracotta)]' : 'bg-[var(--cream-2)]');
+    d.style.cssText = `width:10px;height:10px;border-radius:50%;border:none;cursor:pointer;background:${i===carouselIdx?'var(--terracotta)':'var(--cream-2)'}`;
+    d.onclick = () => { carouselIdx = i; renderCarousel(); };
+    dotsWrap.appendChild(d);
+  }
+}
+function renderCarousel(){
+  carouselIdx = Math.min(carouselIdx, maxIdx());
+  const pct = (100 / cardsPerView()) * carouselIdx;
+  carouselTrack.style.transform = `translateX(-${pct}%)`;
+  buildDots();
+}
+function slideCarousel(dir){
+  carouselIdx = Math.max(0, Math.min(maxIdx(), carouselIdx + dir));
+  renderCarousel();
+}
+window.addEventListener('resize', renderCarousel);
+renderCarousel();
+
+/* ---- Add to garden list (produce card click) ---- */
+/* ---- Add to garden list (produce card click) ---- */
+function addToList(name) { 
+  const itemsMap = {
+    'Holy Basil': { id: 'holy-basil', price: 2.50, emoji: '🌿' },
+    'Chili Pepper': { id: 'chili-pepper', price: 1.80, emoji: '🌶️' },
+    'Morning Glory': { id: 'morning-glory', price: 1.20, emoji: '🥬' },
+    'Cherry Tomato': { id: 'cherry-tomato', price: 3.00, emoji: '🍅' },
+    'Green Onion': { id: 'green-onion', price: 0.50, emoji: '🧅' },
+    'Lemongrass': { id: 'lemongrass', price: 1.50, emoji: '🍃' },
+    'Cucumber': { id: 'cucumber', price: 2.00, emoji: '🥒' },
+    'Jasmine Rice': { id: 'jasmine-rice', price: 5.00, emoji: '🌾' }
+  };
+  const item = itemsMap[name] || { id: name.toLowerCase().replace(/\s+/g, '-'), price: 2.00, emoji: '🌱' };
+  addToCart(item.id, name, item.price, item.emoji);
+}
+
+/* ---- Digital Garden ---- */
+let gardenStep = 0, waterCount = 0;
+const plantStages = ['🌰','🌱','🌿','🍅','🎉'];
+const plantLabels = [
+  'Seed kit — not yet activated',
+  'Starter kit ready! Time to plant 🪴',
+  'Growing nicely — keep watering!',
+  'Growing well, almost there...',
+  'Max growth! You did it 🎉'
+];
+
+function showGardenStep(step){
+  for(let i=0;i<4;i++){
+    document.getElementById('garden-step-'+i).classList.toggle('hidden', i!==step);
+    const dot = document.getElementById('dot-'+i);
+    dot.classList.remove('active','done');
+    dot.style.background = 'var(--cream-2)';
+    if(i < step){ dot.classList.add('done'); dot.style.background = 'var(--moss)'; }
+    if(i === step){ dot.classList.add('active'); dot.style.background = 'var(--sun)'; }
+  }
+}
+
+function updatePlant(idx){
+  const el = document.getElementById('plantEmoji');
+  el.classList.add('wiggle');
+  setTimeout(()=>el.classList.remove('wiggle'), 500);
+  el.textContent = plantStages[idx] || '🎉';
+  document.getElementById('plantLabel').textContent = plantLabels[idx] || 'Done!';
+}
+
+function gardenNext(){
+  gardenStep = Math.min(gardenStep + 1, 3);
+  showGardenStep(gardenStep);
+  updatePlant(gardenStep);
+  if(gardenStep === 2){
+    document.getElementById('waterProgressWrap').style.display = 'block';
+    document.getElementById('waterCountLabel').style.display   = 'block';
+  }
+}
+function gardenNextSkip(){ gardenNext(); }
+
+function logWater(){
+  if(waterCount >= 4) return;
+  waterCount++;
+  document.getElementById('waterCount').textContent = waterCount;
+  document.getElementById('waterProgress').style.width = (waterCount/4*100)+'%';
+  spawnConfetti();
+  if(waterCount === 2) updatePlant(3);
+  if(waterCount >= 4){
+    setTimeout(()=>{ updatePlant(4); showGardenStep(3); }, 400);
+  }
+}
+
+function spawnConfetti(){
+  const zone = document.getElementById('confettiZone');
+  const colors = ['#F2B33D','#E2724A','#4B7A4E','#8FB570'];
+  for(let i=0;i<6;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    Object.assign(p.style,{
+      position:'absolute', left:(35+Math.random()*30)+'%', top:'10%',
+      width:'7px', height:'7px', borderRadius:'2px',
+      background: colors[i%colors.length]
+    });
+    zone.appendChild(p);
+    setTimeout(()=>p.remove(),1300);
+  }
+}
+
+function resetGarden(){
+  gardenStep = 0; waterCount = 0;
+  document.getElementById('waterCount').textContent = 0;
+  document.getElementById('waterProgress').style.width = '0%';
+  document.getElementById('waterProgressWrap').style.display = 'none';
+  document.getElementById('waterCountLabel').style.display   = 'none';
+  updatePlant(0); showGardenStep(0);
+}
+showGardenStep(0);
+
+/* ---- Animated Counters ---- */
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = parseInt(el.getAttribute('data-count'));
+  const suffix = el.getAttribute('data-suffix') || '';
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(!e.isIntersecting) return;
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now-start)/1800,1);
+        el.textContent = Math.floor((1-Math.pow(1-p,3))*target).toLocaleString() + suffix;
+        if(p<1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      obs.unobserve(el);
+    });
+  }, {threshold:0.5});
+  obs.observe(el);
+});
+
+/* ---- Scroll Reveal ---- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view'); });
+}, {threshold:0.12});
+document.querySelectorAll('.scroll-fade').forEach(el => io.observe(el));
+
+/* ---- Back to Top ---- */
+const btt = document.getElementById('backToTop');
+window.addEventListener('scroll', () => btt.classList.toggle('visible', window.scrollY > 400), {passive:true});
+
+/* ---- Toast ---- */
+function showToast(msg, dur=3200){
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast-farm';
+  t.textContent = msg;
+  c.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),400); }, dur);
+}
+window.showToast = showToast;
+
+/* ---- Plant of the Week ---- */
+const POTW = [
+  { emoji:'🌿', name:'Holy Basil',     desc:'Rich in antioxidants and essential for home cooking. The #1 herb every beginner should start with!',                        diff:'Easy',   days:'30–45 days', water:'Daily'      },
+  { emoji:'🌶️', name:'Chili Pepper',   desc:'Resilient and rewarding! Loves heat and sun. Once fruiting, one plant keeps producing all season.',                         diff:'Easy',   days:'60–90 days', water:'Every 2 days'},
+  { emoji:'🥬', name:'Morning Glory',  desc:'The speediest veggie! From seed to harvest in just 3 weeks. Rich in iron and perfect for stir-fry.',                        diff:'Easy',   days:'21–30 days', water:'Daily'      },
+  { emoji:'🍃', name:'Lemongrass',     desc:'Plant once, enjoy forever. Naturally repels mosquitoes and adds amazing aroma to cooking and tea.',                          diff:'Easy',   days:'90–120 days',water:'Every 2 days'},
+  { emoji:'🥒', name:'Cucumber',       desc:'A great climber for balconies. Incredibly hydrating, fast-growing, and satisfying to harvest.',                             diff:'Medium', days:'50–70 days', water:'Daily'      },
+];
+const plant = POTW[Math.floor(Date.now()/(1000*60*60*24*7)) % POTW.length];
+document.getElementById('potwEmoji').textContent = plant.emoji;
+document.getElementById('potwName').textContent  = plant.name;
+document.getElementById('potwDesc').textContent  = plant.desc;
+document.getElementById('potwDiff').textContent  = plant.diff;
+document.getElementById('potwDays').textContent  = plant.days;
+document.getElementById('potwWater').textContent = plant.water;
+</script>
+</body>
+</html>

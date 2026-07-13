@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Quiz — GrowLocal</title>
+<meta name="description" content="Find the perfect plant for your space in 2 minutes!">
+<meta name="theme-color" content="#4B7A4E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/farm-theme.css">
+</head>
+<body class="field-texture min-h-screen flex flex-col">
+
+<!-- ================================================
+     HEADER
+     ================================================ -->
+<header class="sticky top-0 z-50 backdrop-blur-sm border-b-4 border-[var(--moss)] bg-[var(--cream)]/95">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
+    <a href="index.html" class="flex items-center gap-2">
+      <span class="text-3xl">🌱</span>
+      <span class="font-display text-xl font-semibold text-[var(--moss-dark)]">GrowLocal</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-5 font-display text-[15px] text-[var(--brown)]">
+      <a href="grow.html"      class="hover:text-[var(--terracotta)] transition-colors">Grow Guide</a>
+      <a href="produce.html"   class="hover:text-[var(--terracotta)] transition-colors">Local Produce</a>
+      <a href="community.html" class="hover:text-[var(--terracotta)] transition-colors">Community</a>
+      <a href="about.html"     class="hover:text-[var(--terracotta)] transition-colors">About</a>
+      <a href="contact.html"   class="hover:text-[var(--terracotta)] transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="login.html" class="hover:text-[var(--terracotta)] font-display text-[15px] text-[var(--brown)] font-semibold">Login</a>
+      <a href="cart.html" class="text-2xl hover:text-[var(--terracotta)] transition-colors relative" aria-label="Cart">
+        🧺
+        <span id="cartCountGlobal" class="absolute -top-2 -right-2 bg-[var(--terracotta)] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+      </a>
+      <a href="quiz.html" class="btn-bubble btn-terra font-semibold px-5 py-2 text-sm hidden sm:inline-flex">🎯 Restart Quiz</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================
+     QUIZ ENGINE
+     ================================================ -->
+<main class="flex-1 py-12 px-5 flex flex-col justify-center" style="background:linear-gradient(160deg,var(--cream) 0%,#F5E8CC 100%);">
+  <div class="max-w-2xl mx-auto w-full">
+    
+    <!-- Title Area -->
+    <div id="quizHeader" class="text-center mb-8 scroll-fade">
+      <div class="text-6xl mb-3" style="animation:sprout-idle 3s ease-in-out infinite;">🎯</div>
+      <h1 class="font-display font-semibold text-3xl md:text-4xl text-[var(--moss-dark)] mb-2">Find Your Perfect Plant</h1>
+      <p class="text-[var(--brown)]/70">5 quick questions to match your space &amp; schedule!</p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="bg-white rounded-[32px] p-6 md:p-10 shadow-xl scroll-fade" style="box-shadow:0 12px 0 rgba(0,0,0,0.10);">
+      
+      <!-- Progress Bar -->
+      <div id="progressWrap" class="mb-8">
+        <div class="flex justify-between text-xs font-display font-semibold text-[var(--brown)]/60 mb-2">
+          <span id="stepCounter">Question 1 of 5</span>
+          <span id="pctCounter">0%</span>
+        </div>
+        <div class="w-full bg-[var(--cream-2)] rounded-full h-2.5 overflow-hidden">
+          <div id="progressBar" class="progress-fill bg-[var(--sun)] h-full rounded-full" style="width:20%"></div>
+        </div>
+      </div>
+
+      <!-- Question Area -->
+      <div id="questionArea">
+        <h2 id="qTitle" class="font-display font-semibold text-2xl text-[var(--moss-dark)] mb-6 text-center">Loading...</h2>
+        <div id="optionsGrid" class="grid sm:grid-cols-2 gap-4">
+          <!-- Options injected via JS -->
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div id="controlsArea" class="flex justify-between items-center mt-10">
+        <button id="prevBtn" class="btn-bubble btn-outline font-semibold px-6 py-2.5 opacity-50 cursor-not-allowed pointer-events-none">← Back</button>
+        <button id="nextBtn" class="btn-bubble btn-moss font-semibold px-8 py-2.5 opacity-50 cursor-not-allowed pointer-events-none">Next →</button>
+      </div>
+
+      <!-- Result Area (Hidden initially) -->
+      <div id="resultArea" class="hidden text-center">
+        <div id="confettiZone" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+        <div class="inline-flex bg-[var(--sun)] text-[var(--brown)] font-display font-semibold px-4 py-1.5 rounded-full text-sm mb-4" style="box-shadow:0 4px 0 rgba(0,0,0,0.12);">
+          🎉 It's a match!
+        </div>
+        <div id="resEmoji" class="text-8xl mb-3 mt-2" style="animation:sprout-idle 3s ease-in-out infinite;">🌱</div>
+        <h2 id="resTitle" class="font-display font-semibold text-3xl text-[var(--moss-dark)] mb-2">Your Plant</h2>
+        <p id="resDesc" class="text-[var(--brown)]/75 leading-relaxed mb-8 max-w-md mx-auto">Loading your perfect plant match...</p>
+        
+        <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-8">
+          <div class="bg-[var(--cream-2)] rounded-2xl p-3 text-center">
+            <div id="resDiff" class="font-display font-semibold text-[var(--moss-dark)]">Easy</div>
+            <div class="text-xs text-[var(--brown)]/60 uppercase tracking-wider mt-0.5">Difficulty</div>
+          </div>
+          <div class="bg-[var(--cream-2)] rounded-2xl p-3 text-center">
+            <div id="resTime" class="font-display font-semibold text-[var(--moss-dark)]">30 Days</div>
+            <div class="text-xs text-[var(--brown)]/60 uppercase tracking-wider mt-0.5">Harvest In</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="grow.html" class="btn-bubble btn-moss font-semibold px-7 py-3">🌱 Read Grow Guide</a>
+          <button onclick="window.location.reload()" class="btn-bubble btn-outline font-semibold px-7 py-3">Retake Quiz</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="py-14 px-5" style="background:var(--brown);">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-8 mb-10 text-left">
+      <div class="md:col-span-2">
+        <p class="font-display text-2xl text-[var(--sun)] mb-2">🌱 GrowLocal</p>
+        <p class="text-sm text-white/65 leading-relaxed max-w-xs">Empowering the next generation of home farmers and local food supporters.</p>
+        <div class="flex gap-3 mt-4">
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">📸</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">🎵</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">▶️</a>
+        </div>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Pages</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="index.html"     class="hover:text-white transition-colors">🏠 Home</a></li>
+          <li><a href="grow.html"      class="hover:text-white transition-colors">🌱 Grow Guide</a></li>
+          <li><a href="produce.html"   class="hover:text-white transition-colors">🥬 Local Produce</a></li>
+          <li><a href="community.html" class="hover:text-white transition-colors">👥 Community</a></li>
+          <li><a href="quiz.html"      class="hover:text-white transition-colors">🎯 Plant Quiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Company</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="about.html"   class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/15 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/40">
+      <span>© 2025 GrowLocal. Made with 🌱 for young farmers everywhere.</span>
+      <span>Grow Fresh · Live Better · Buy Local</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+/* Scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view'); }), {threshold:0.1});
+document.querySelectorAll('.scroll-fade').forEach(el => io.observe(el));
+
+/* QUIZ DATA */
+const QUESTIONS = [
+  {
+    title: "1. Where will your plant live?",
+    options: [
+      { text: "Small window/desk", score: 0, emoji: "🪟" },
+      { text: "Balcony (pots)",    score: 1, emoji: "🏢" },
+      { text: "Rooftop/Yard",      score: 2, emoji: "🏡" },
+      { text: "Indoors, low light",score: 0, emoji: "🛋️" }
+    ]
+  },
+  {
+    title: "2. How much sun does the spot get?",
+    options: [
+      { text: "Almost none",       score: 0, emoji: "☁️" },
+      { text: "1-3 hours (morning)",score: 0, emoji: "⛅" },
+      { text: "3-6 hours (half day)",score: 1, emoji: "🌤️" },
+      { text: "All day baking sun",score: 2, emoji: "☀️" }
+    ]
+  },
+  {
+    title: "3. How often can you water it?",
+    options: [
+      { text: "Every morning! 💧", score: 2, emoji: "🌅" },
+      { text: "Every 2-3 days",    score: 1, emoji: "📅" },
+      { text: "Only weekends",     score: 0, emoji: "🗓️" },
+      { text: "I will forget...",  score: 0, emoji: "😅" }
+    ]
+  },
+  {
+    title: "4. What's your goal?",
+    options: [
+      { text: "Fastest harvest",   score: 1, emoji: "🏎️" },
+      { text: "Max yield (lots!)", score: 2, emoji: "🧺" },
+      { text: "Herbs for cooking", score: 0, emoji: "🍳" },
+      { text: "Just look cute",    score: 0, emoji: "🌸" }
+    ]
+  },
+  {
+    title: "5. What's your experience level?",
+    options: [
+      { text: "I killed a cactus 🌵", score: 0, emoji: "💀" },
+      { text: "Total beginner",     score: 0, emoji: "🐣" },
+      { text: "I've grown 1-2 things", score: 1, emoji: "🌿" },
+      { text: "Confident farmer!",  score: 2, emoji: "👨‍🌾" }
+    ]
+  }
+];
+
+const RESULTS = [
+  { max: 2, emoji: "🧅", name: "Green Onion", desc: "The ultimate beginner plant! Just put the root scraps in water. Needs almost zero sun and zero soil to start.", diff: "Super Easy", time: "7–14 Days" },
+  { max: 4, emoji: "🌿", name: "Holy Basil",  desc: "Perfect for windowsills and basic home cooking. Grows fast and smells incredible. Great for your first soil plant!", diff: "Easy", time: "30 Days" },
+  { max: 7, emoji: "🥬", name: "Morning Glory",desc: "Very fast growing and satisfying! Needs decent water and some sun, perfect for balconies or small yards.", diff: "Easy", time: "21–30 Days" },
+  { max: 10,emoji: "🌶️", name: "Chili Pepper",desc: "You're ready for high yield! Chilies love sun and heat. One healthy plant will give you peppers all season long.", diff: "Medium", time: "60–90 Days" }
+];
+
+/* ENGINE STATE */
+let currentStep = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+
+/* ELEMENTS */
+const qTitle      = document.getElementById('qTitle');
+const optionsGrid = document.getElementById('optionsGrid');
+const prevBtn     = document.getElementById('prevBtn');
+const nextBtn     = document.getElementById('nextBtn');
+const stepCounter = document.getElementById('stepCounter');
+const pctCounter  = document.getElementById('pctCounter');
+const progressBar = document.getElementById('progressBar');
+
+/* LOGIC */
+function renderStep(){
+  const q = QUESTIONS[currentStep];
+  qTitle.textContent = q.title;
+  
+  optionsGrid.innerHTML = '';
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option-btn flex flex-col items-center gap-2';
+    if(answers[currentStep] === idx) btn.classList.add('selected');
+    
+    btn.innerHTML = `
+      <span class="text-4xl mb-1">${opt.emoji}</span>
+      <span class="font-semibold text-[var(--brown)]" style="font-size:0.95rem;">${opt.text}</span>
+    `;
+    
+    btn.onclick = () => {
+      answers[currentStep] = idx;
+      renderStep(); // re-render to update selected styling
+      // auto-advance after short delay if not last question
+      if(currentStep < QUESTIONS.length - 1){
+        setTimeout(goNext, 350);
+      } else {
+        updateControls();
+      }
+    };
+    
+    optionsGrid.appendChild(btn);
+  });
+  
+  updateControls();
+  
+  // Update progress
+  stepCounter.textContent = `Question ${currentStep + 1} of ${QUESTIONS.length}`;
+  const pct = Math.round(((currentStep) / QUESTIONS.length) * 100);
+  pctCounter.textContent = pct + '%';
+  progressBar.style.width = pct + '%';
+}
+
+function updateControls(){
+  const hasAnswer = answers[currentStep] !== null;
+  
+  if(currentStep === 0){
+    prevBtn.classList.add('opacity-50','cursor-not-allowed','pointer-events-none');
+  } else {
+    prevBtn.classList.remove('opacity-50','cursor-not-allowed','pointer-events-none');
+  }
+  
+  if(hasAnswer){
+    nextBtn.classList.remove('opacity-50','cursor-not-allowed','pointer-events-none');
+    nextBtn.textContent = currentStep === QUESTIONS.length - 1 ? 'See Results 🎉' : 'Next →';
+  } else {
+    nextBtn.classList.add('opacity-50','cursor-not-allowed','pointer-events-none');
+    nextBtn.textContent = 'Next →';
+  }
+}
+
+function goNext(){
+  if(answers[currentStep] === null) return;
+  if(currentStep < QUESTIONS.length - 1){
+    currentStep++;
+    renderStep();
+  } else {
+    showResult();
+  }
+}
+
+function goPrev(){
+  if(currentStep > 0){
+    currentStep--;
+    renderStep();
+  }
+}
+
+prevBtn.onclick = goPrev;
+nextBtn.onclick = goNext;
+
+function showResult(){
+  document.getElementById('quizHeader').classList.add('hidden');
+  document.getElementById('progressWrap').classList.add('hidden');
+  document.getElementById('questionArea').classList.add('hidden');
+  document.getElementById('controlsArea').classList.add('hidden');
+  
+  // Calculate score
+  let totalScore = 0;
+  answers.forEach((ansIdx, qIdx) => {
+    totalScore += QUESTIONS[qIdx].options[ansIdx].score;
+  });
+  
+  // Find result tier
+  let match = RESULTS[RESULTS.length - 1]; // default max
+  for(let r of RESULTS){
+    if(totalScore <= r.max){
+      match = r; break;
+    }
+  }
+  
+  // Populate result
+  document.getElementById('resEmoji').textContent = match.emoji;
+  document.getElementById('resTitle').textContent = match.name;
+  document.getElementById('resDesc').textContent  = match.desc;
+  document.getElementById('resDiff').textContent  = match.diff;
+  document.getElementById('resTime').textContent  = match.time;
+  
+  const resArea = document.getElementById('resultArea');
+  resArea.classList.remove('hidden');
+  
+  // Trigger animation reflow
+  resArea.style.opacity = '0';
+  resArea.style.transform = 'scale(0.95)';
+  resArea.style.transition = 'all .5s cubic-bezier(.34,1.56,.64,1)';
+  
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      resArea.style.opacity = '1';
+      resArea.style.transform = 'scale(1)';
+      spawnConfetti();
+    });
+  });
+}
+
+function spawnConfetti(){
+  const zone = document.getElementById('confettiZone');
+  if(!zone) return;
+  const colors = ['#F2B33D','#E2724A','#4B7A4E','#8FB570'];
+  for(let i=0; i<30; i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    Object.assign(p.style, {
+      position:'absolute',
+      left: Math.random() * 100 + '%',
+      top: '-20px',
+      width: (6 + Math.random()*4) + 'px',
+      height:(6 + Math.random()*4) + 'px',
+      borderRadius: '2px',
+      background: colors[Math.floor(Math.random() * colors.length)],
+      animationDuration: (1 + Math.random()*1.5) + 's',
+      animationDelay: (Math.random()*0.5) + 's'
+    });
+    zone.appendChild(p);
+  }
+}
+
+// Init
+renderStep();
+</script>
+</body>
+</html>

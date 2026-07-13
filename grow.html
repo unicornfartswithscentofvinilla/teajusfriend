@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grow Guide — GrowLocal</title>
+<meta name="description" content="Your beginner's guide to starting a home garden. 5 easy steps, no experience needed!">
+<meta name="theme-color" content="#4B7A4E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/farm-theme.css">
+</head>
+<body class="field-texture">
+
+<!-- ================================================
+     HEADER
+     ================================================ -->
+<header class="sticky top-0 z-50 backdrop-blur-sm border-b-4 border-[var(--moss)] bg-[var(--cream)]/95">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
+    <a href="index.html" class="flex items-center gap-2">
+      <span class="text-3xl">🌱</span>
+      <span class="font-display text-xl font-semibold text-[var(--moss-dark)]">GrowLocal</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-5 font-display text-[15px] text-[var(--brown)]">
+      <a href="grow.html"      class="text-[var(--moss-dark)] font-semibold border-b-2 border-[var(--moss)] pb-1">Grow Guide</a>
+      <a href="produce.html"   class="hover:text-[var(--terracotta)] transition-colors">Local Produce</a>
+      <a href="community.html" class="hover:text-[var(--terracotta)] transition-colors">Community</a>
+      <a href="about.html"     class="hover:text-[var(--terracotta)] transition-colors">About</a>
+      <a href="contact.html"   class="hover:text-[var(--terracotta)] transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="login.html" class="hover:text-[var(--terracotta)] font-display text-[15px] text-[var(--brown)] font-semibold">Login</a>
+      <a href="cart.html" class="text-2xl hover:text-[var(--terracotta)] transition-colors relative" aria-label="Cart">
+        🧺
+        <span id="cartCountGlobal" class="absolute -top-2 -right-2 bg-[var(--terracotta)] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+      </a>
+      <a href="quiz.html" class="btn-bubble btn-terra font-semibold px-5 py-2 text-sm hidden sm:inline-flex">🎯 Find My Plant</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================
+     PAGE HEADER
+     ================================================ -->
+<section class="page-header-strip" style="background:linear-gradient(160deg,#B7DDBB 0%,#E8F5E9 65%,var(--cream) 100%);">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+    <div class="scroll-fade">
+      <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-3">🌱 Beginner Friendly</p>
+      <h1 class="font-display font-semibold text-[var(--moss-dark)] leading-tight mb-4"
+          style="font-size:clamp(2.2rem,5vw,3.6rem);">
+        Your Grow Guide —<br>Start from Zero!
+      </h1>
+      <p class="text-[var(--brown)]/75 text-lg leading-relaxed mb-6 max-w-md">
+        No experience? No problem! Follow these 5 simple steps and you'll be harvesting your first home-grown food in as little as 3 weeks.
+      </p>
+      <a href="quiz.html" class="btn-bubble btn-sun font-semibold px-7 py-3 text-base">
+        🎯 Find Your Perfect Plant First
+      </a>
+    </div>
+    <div class="text-center scroll-fade" style="animation-delay:.15s">
+      <div style="font-size:9rem; display:inline-block; animation:sprout-idle 4s ease-in-out infinite; filter:drop-shadow(4px 4px 0 rgba(0,0,0,0.10));">🌱</div>
+    </div>
+  </div>
+</section>
+
+<!-- Hill -->
+<div style="line-height:0;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:50px;display:block;background:linear-gradient(to bottom,transparent,var(--cream));">
+    <path d="M0,20 C400,70 900,-10 1440,35 L1440,60 L0,60 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ================================================
+     5 STEPS
+     ================================================ -->
+<section id="steps" class="py-20 px-5" style="background:var(--cream);">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-14 scroll-fade">
+      <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-2">🚀 5 Easy Steps</p>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl text-[var(--moss-dark)]">How to Start Your Garden</h2>
+      <p class="text-[var(--brown)]/70 mt-2">Anyone can do this. Seriously. Even if you've killed a cactus before.</p>
+    </div>
+
+    <div class="flex flex-col gap-6" id="stepsContainer">
+
+      <!-- Step 1 -->
+      <div class="flex gap-5 items-start scroll-fade" id="step-1">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="step-num" style="background:var(--moss);">1</div>
+          <div class="w-0.5 bg-[var(--cream-2)] flex-1 mt-2" style="min-height:60px;"></div>
+        </div>
+        <div class="step-card flex-1 mb-2">
+          <div class="text-4xl mb-3" style="animation:wiggle 3s ease-in-out infinite;">🔍</div>
+          <h3 class="font-display font-semibold text-xl text-[var(--moss-dark)] mb-2">Pick Your Space</h3>
+          <p class="text-[var(--brown)]/75 text-sm leading-relaxed mb-3">Find a sunny spot — balcony, windowsill, rooftop, or backyard. Even a small ledge works! You need at least 3 hours of sunlight per day for most plants.</p>
+          <div class="tip-box">
+            <span class="font-display font-semibold text-[var(--sun-dark)] text-xs uppercase tracking-wider block mb-1">💡 Pro Tip</span>
+            South-facing windows get the most sunlight indoors — move your pots there first!
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="flex gap-5 items-start scroll-fade" id="step-2" style="animation-delay:.1s">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="step-num" style="background:var(--sun); color:var(--brown);">2</div>
+          <div class="w-0.5 bg-[var(--cream-2)] flex-1 mt-2" style="min-height:60px;"></div>
+        </div>
+        <div class="step-card flex-1 mb-2">
+          <div class="text-4xl mb-3" style="animation:wiggle 3s ease-in-out infinite .3s;">🌱</div>
+          <h3 class="font-display font-semibold text-xl text-[var(--moss-dark)] mb-2">Choose Easy-Win Plants</h3>
+          <p class="text-[var(--brown)]/75 text-sm leading-relaxed mb-3">Start with basil, green onion, chili, or morning glory. These grow fast, taste great, and are nearly impossible to kill as a beginner.</p>
+          <div class="tip-box" style="border-left-color:var(--sun);">
+            <span class="font-display font-semibold text-[var(--sun-dark)] text-xs uppercase tracking-wider block mb-1">💡 Pro Tip</span>
+            Green onion can regrow from scraps in just a glass of water — totally free!
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="flex gap-5 items-start scroll-fade" id="step-3" style="animation-delay:.2s">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="step-num" style="background:var(--terracotta);">3</div>
+          <div class="w-0.5 bg-[var(--cream-2)] flex-1 mt-2" style="min-height:60px;"></div>
+        </div>
+        <div class="step-card flex-1 mb-2">
+          <div class="text-4xl mb-3" style="animation:wiggle 3s ease-in-out infinite .6s;">🪴</div>
+          <h3 class="font-display font-semibold text-xl text-[var(--moss-dark)] mb-2">Get a Container &amp; Soil</h3>
+          <p class="text-[var(--brown)]/75 text-sm leading-relaxed mb-3">Any container works — old bottles, cans, buckets, even shoe boxes with holes! Fill with potting mix from your local garden store or market.</p>
+          <div class="tip-box" style="border-left-color:var(--terracotta);">
+            <span class="font-display font-semibold text-[var(--terracotta-dark)] text-xs uppercase tracking-wider block mb-1">💡 Pro Tip</span>
+            Always make a drainage hole at the bottom — waterlogged roots are the #1 beginner mistake.
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="flex gap-5 items-start scroll-fade" id="step-4" style="animation-delay:.3s">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="step-num" style="background:#5BB8F0;">4</div>
+          <div class="w-0.5 bg-[var(--cream-2)] flex-1 mt-2" style="min-height:60px;"></div>
+        </div>
+        <div class="step-card flex-1 mb-2">
+          <div class="text-4xl mb-3" style="animation:wiggle 3s ease-in-out infinite .9s;">💧</div>
+          <h3 class="font-display font-semibold text-xl text-[var(--moss-dark)] mb-2">Water + Sun = Magic</h3>
+          <p class="text-[var(--brown)]/75 text-sm leading-relaxed mb-3">Water in the morning when the sun is mild. Check if the top soil feels dry — if yes, it's water time! Most plants in warm climates need daily watering.</p>
+          <div class="tip-box" style="border-left-color:#5BB8F0;">
+            <span class="font-display font-semibold text-xs uppercase tracking-wider block mb-1" style="color:#2060A0;">💡 Pro Tip</span>
+            Set a phone reminder to water every morning — it only takes 2 minutes!
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="flex gap-5 items-start scroll-fade" id="step-5" style="animation-delay:.4s">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="step-num" style="background:var(--leaf);">5</div>
+        </div>
+        <div class="step-card flex-1">
+          <div class="text-4xl mb-3" style="animation:wiggle 3s ease-in-out infinite 1.2s;">🍽️</div>
+          <h3 class="font-display font-semibold text-xl text-[var(--moss-dark)] mb-2">Harvest &amp; Share!</h3>
+          <p class="text-[var(--brown)]/75 text-sm leading-relaxed mb-3">The best feeling? Cooking with something you grew yourself. Share with family, post your harvest on social media, and inspire your friends to start too!</p>
+          <div class="tip-box" style="border-left-color:var(--leaf);">
+            <span class="font-display font-semibold text-xs uppercase tracking-wider block mb-1" style="color:var(--moss-dark);">💡 Pro Tip</span>
+            The more you harvest, the more most herbs and veggies will grow back! Pick regularly.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     QUICK TIPS GRID
+     ================================================ -->
+<section class="py-20 px-5 grain" style="background:var(--cream-2);">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12 scroll-fade">
+      <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-2">🛠️ Good to Know</p>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl text-[var(--moss-dark)]">Helpful Growing Tips</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.09);">
+        <div class="text-4xl mb-4">🌡️</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Temperature Matters</h4>
+        <p class="text-sm text-[var(--brown)]/70 leading-relaxed">Most vegetables thrive at 20–30°C. Too hot? Move pots to shade in the afternoon. Too cool? Bring them indoors overnight.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.09); animation-delay:.1s">
+        <div class="text-4xl mb-4">🌾</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Feed Your Plants</h4>
+        <p class="text-sm text-[var(--brown)]/70 leading-relaxed">Use compost or organic fertilizer every 2–3 weeks. Even banana peels or coffee grounds give your plants a free nutrient boost!</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.09); animation-delay:.2s">
+        <div class="text-4xl mb-4">🐛</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Deal with Pests Naturally</h4>
+        <p class="text-sm text-[var(--brown)]/70 leading-relaxed">Spray diluted dish soap to deter aphids. Planting lemongrass nearby naturally repels insects. No harsh chemicals on edible plants!</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.09); animation-delay:.1s">
+        <div class="text-4xl mb-4">♻️</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Make Your Own Compost</h4>
+        <p class="text-sm text-[var(--brown)]/70 leading-relaxed">Collect vegetable scraps, fruit peels, and dry leaves in a bin. In 4–6 weeks you'll have rich compost — the secret to amazing plant growth!</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-7 scroll-fade" style="box-shadow:0 8px 0 rgba(0,0,0,0.09); animation-delay:.2s">
+        <div class="text-4xl mb-4">📏</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Space Your Plants Right</h4>
+        <p class="text-sm text-[var(--brown)]/70 leading-relaxed">Overcrowded plants compete for nutrients. Follow seed packet spacing, or leave at least a hand-width between each seedling.</p>
+      </div>
+
+      <div class="rounded-3xl p-7 scroll-fade" style="background:linear-gradient(160deg,#B7DDBB,#8FC395); box-shadow:0 8px 0 rgba(0,0,0,0.09); animation-delay:.3s">
+        <div class="text-4xl mb-4">📸</div>
+        <h4 class="font-display font-semibold text-lg text-[var(--moss-dark)] mb-2">Track Your Progress</h4>
+        <p class="text-sm text-[var(--brown)]/80 leading-relaxed">Take a photo every 3–4 days. Watching growth over time is incredibly motivating and helps you spot early problems fast!</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     QUIZ CTA BANNER
+     ================================================ -->
+<section class="py-20 px-5 text-center" style="background:var(--moss-dark);">
+  <div class="max-w-xl mx-auto scroll-fade">
+    <div class="text-6xl mb-4">🎯</div>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl text-white mb-3">Not Sure What to Grow?</h2>
+    <p class="text-white/75 text-lg leading-relaxed mb-8">Answer 5 quick questions and we'll find the perfect first plant for your space, lifestyle, and schedule — totally free!</p>
+    <a href="quiz.html" class="btn-bubble btn-sun font-semibold px-8 py-3 text-lg">🌱 Take the Plant Quiz →</a>
+  </div>
+</section>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="py-14 px-5" style="background:var(--brown);">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <div class="md:col-span-2">
+        <p class="font-display text-2xl text-[var(--sun)] mb-2">🌱 GrowLocal</p>
+        <p class="text-sm text-white/65 leading-relaxed max-w-xs">Empowering the next generation of home farmers and local food supporters.</p>
+        <div class="flex gap-3 mt-4">
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">📸</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">🎵</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">▶️</a>
+        </div>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Pages</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="index.html"     class="hover:text-white transition-colors">🏠 Home</a></li>
+          <li><a href="grow.html"      class="hover:text-white transition-colors">🌱 Grow Guide</a></li>
+          <li><a href="produce.html"   class="hover:text-white transition-colors">🥬 Local Produce</a></li>
+          <li><a href="community.html" class="hover:text-white transition-colors">👥 Community</a></li>
+          <li><a href="quiz.html"      class="hover:text-white transition-colors">🎯 Plant Quiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Company</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="about.html"   class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">On This Page</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="#step-1" class="hover:text-white transition-colors">Step 1 — Pick Space</a></li>
+          <li><a href="#step-2" class="hover:text-white transition-colors">Step 2 — Choose Plants</a></li>
+          <li><a href="#step-3" class="hover:text-white transition-colors">Step 3 — Container</a></li>
+          <li><a href="#step-4" class="hover:text-white transition-colors">Step 4 — Water</a></li>
+          <li><a href="#step-5" class="hover:text-white transition-colors">Step 5 — Harvest!</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/15 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/40">
+      <span>© 2025 GrowLocal. Made with 🌱 for young farmers everywhere.</span>
+      <span>Grow Fresh · Live Better · Buy Local</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toastContainer" aria-live="polite"></div>
+
+<script src="js/cart.js"></script>
+<script>
+/* Scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view'); }), {threshold:0.12});
+document.querySelectorAll('.scroll-fade').forEach(el => io.observe(el));
+
+/* Back to top */
+const btt = document.getElementById('backToTop');
+window.addEventListener('scroll', () => btt.classList.toggle('visible', window.scrollY > 300), {passive:true});
+
+/* Toast */
+window.showToast = function(msg, dur=3200){
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast-farm'; t.textContent = msg;
+  c.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),400); }, dur);
+};
+</script>
+</body>
+</html>

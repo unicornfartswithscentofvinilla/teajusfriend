@@ -1,0 +1,174 @@
+/* =====================================================
+   GrowLocal — grow.css
+   Styles for grow.html (Grow Guide page)
+   ===================================================== */
+
+/* PAGE HEADER */
+.page-header {
+  background: var(--green-pale);
+  border-bottom: var(--border);
+  padding: 120px 0 70px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--green) 0px, var(--green) 20px, var(--yellow) 20px, var(--yellow) 40px);
+}
+
+.page-header-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.page-header-sub {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin-bottom: 1.8rem;
+  line-height: 1.7;
+}
+
+/* STEPS TIMELINE */
+.steps-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  padding-left: 40px;
+}
+
+/* Vertical connecting line */
+.steps-timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 30px; bottom: 30px;
+  width: 3px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--outline) 0px, var(--outline) 8px,
+    transparent 8px, transparent 16px
+  );
+}
+
+.step-item {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 48px;
+  height: 48px;
+  background: var(--green);
+  border: var(--border);
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--white);
+  flex-shrink: 0;
+  margin-top: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.step-card {
+  flex: 1;
+  padding: 28px 28px 24px;
+}
+
+.step-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 0.8rem;
+  display: block;
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+.step-title {
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.step-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.step-tip {
+  background: var(--green-pale);
+  border: var(--border-thin);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.step-tip-label {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--green-dk);
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* TIP CARDS */
+.tip-card {
+  padding: 28px 24px;
+  height: 100%;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.tip-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-xl);
+}
+
+.tip-icon {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.tip-card h4 {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.tip-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .steps-timeline { padding-left: 0; }
+  .steps-timeline::before { display: none; }
+  .step-item { flex-direction: column; }
+  .step-num { margin-top: 0; }
+  .step-card { padding: 22px 20px; }
+}

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — GrowLocal</title>
+<meta name="description" content="Reach out to the GrowLocal team. Ask questions about home growing or support local farms.">
+<meta name="theme-color" content="#4B7A4E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/farm-theme.css">
+<style>
+  .input-bubble {
+    font-family: 'Quicksand', sans-serif;
+    padding: 12px 20px;
+    border-radius: 18px;
+    border: 2.5px solid var(--cream-2);
+    background: white;
+    font-size: 0.95rem;
+    color: var(--brown);
+    outline: none;
+    transition: border-color .2s ease;
+    width: 100%;
+  }
+  .input-bubble:focus {
+    border-color: var(--moss);
+  }
+</style>
+</head>
+<body class="field-texture min-h-screen flex flex-col">
+
+<!-- ================================================
+     HEADER
+     ================================================ -->
+<header class="sticky top-0 z-50 backdrop-blur-sm border-b-4 border-[var(--moss)] bg-[var(--cream)]/95">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
+    <a href="index.html" class="flex items-center gap-2">
+      <span class="text-3xl">🌱</span>
+      <span class="font-display text-xl font-semibold text-[var(--moss-dark)]">GrowLocal</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-5 font-display text-[15px] text-[var(--brown)]">
+      <a href="grow.html"      class="hover:text-[var(--terracotta)] transition-colors">Grow Guide</a>
+      <a href="produce.html"   class="hover:text-[var(--terracotta)] transition-colors">Local Produce</a>
+      <a href="community.html" class="hover:text-[var(--terracotta)] transition-colors">Community</a>
+      <a href="about.html"     class="hover:text-[var(--terracotta)] transition-colors">About</a>
+      <a href="contact.html"   class="text-[var(--moss-dark)] font-semibold border-b-2 border-[var(--moss)] pb-1">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="login.html" class="hover:text-[var(--terracotta)] font-display text-[15px] text-[var(--brown)] font-semibold">Login</a>
+      <a href="cart.html" class="text-2xl hover:text-[var(--terracotta)] transition-colors relative" aria-label="Cart">
+        🧺
+        <span id="cartCountGlobal" class="absolute -top-2 -right-2 bg-[var(--terracotta)] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+      </a>
+      <a href="quiz.html" class="btn-bubble btn-terra font-semibold px-5 py-2 text-sm hidden sm:inline-flex">🎯 Find My Plant</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================
+     PAGE HEADER
+     ================================================ -->
+<section class="page-header-strip text-center" style="background:linear-gradient(160deg,#F3C6B4 0%,#FBE8E0 65%,var(--cream) 100%);">
+  <div class="max-w-3xl mx-auto scroll-fade">
+    <p class="font-display text-[var(--terracotta-dark)] uppercase tracking-widest text-sm mb-3">💬 Say Hello</p>
+    <h1 class="font-display font-semibold text-[var(--moss-dark)] leading-tight mb-4" style="font-size:clamp(2.2rem,5vw,3.6rem);">
+      Get In Touch <span style="color:var(--terracotta)">With Us!</span>
+    </h1>
+    <p class="text-[var(--brown)]/75 text-lg leading-relaxed">
+      Have a question about seeds, local farms, or how to use the Digital Garden? Drop us a line below. Our cozy helper team is happy to answer!
+    </p>
+  </div>
+</section>
+
+<!-- Hill -->
+<div style="line-height:0;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:50px;display:block;background:transparent;">
+    <path d="M0,30 C300,70 700,0 1100,40 C1280,55 1380,20 1440,30 L1440,60 L0,60 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ================================================
+     CONTACT FORM & INFO
+     ================================================ -->
+<main class="flex-1 py-16 px-5" style="background:var(--cream);">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-5 gap-12">
+    
+    <!-- Contact Info (2 cols) -->
+    <div class="md:col-span-2 space-y-8 scroll-fade">
+      <div>
+        <h2 class="font-display font-semibold text-2xl text-[var(--moss-dark)] mb-3">Reach Out Directly 📞</h2>
+        <p class="text-sm text-[var(--brown)]/75 leading-relaxed">
+          We try to respond to all inquiries within 24 hours. Connect with us on social media or send an email!
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">✉️</span>
+          <div>
+            <div class="font-display font-semibold text-sm text-[var(--brown)]">Email</div>
+            <a href="mailto:hello@growlocal.org" class="text-sm text-[var(--moss)] hover:underline">hello@growlocal.org</a>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">📍</span>
+          <div>
+            <div class="font-display font-semibold text-sm text-[var(--brown)]">Our Greenhouse Office</div>
+            <div class="text-sm text-[var(--brown)]/75">123 Sprout Lane, Garden City, GC 4567</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">💬</span>
+          <div>
+            <div class="font-display font-semibold text-sm text-[var(--brown)]">Farmer Hotline</div>
+            <div class="text-sm text-[var(--brown)]/75">Monday to Friday, 9:00 AM - 5:00 PM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mascot speech block -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border-l-4 border-[var(--sun)] relative">
+        <p class="text-xs text-[var(--brown)]/70 italic leading-relaxed">
+          "Need composting tips? Mention it in the message and I'll send my favorite worm-farm guide sticker!"
+        </p>
+        <span class="text-3xl absolute -bottom-4 right-4">🌱</span>
+      </div>
+    </div>
+
+    <!-- Contact Form (3 cols) -->
+    <div class="md:col-span-3 bg-white rounded-[32px] p-6 md:p-10 shadow-lg scroll-fade" style="animation-delay:.1s">
+      <form id="contactForm" novalidate class="space-y-5">
+        <div>
+          <label for="contactName" class="font-display font-semibold text-sm text-[var(--brown)] block mb-1.5">Your Name</label>
+          <input type="text" id="contactName" class="input-bubble" placeholder="e.g. Sirin" required>
+        </div>
+        <div>
+          <label for="contactEmail" class="font-display font-semibold text-sm text-[var(--brown)] block mb-1.5">Your Email</label>
+          <input type="email" id="contactEmail" class="input-bubble" placeholder="your@email.com" required>
+        </div>
+        <div>
+          <label for="contactTopic" class="font-display font-semibold text-sm text-[var(--brown)] block mb-1.5">What is this about?</label>
+          <select id="contactTopic" class="input-bubble" required>
+            <option value="" disabled selected>Select a topic...</option>
+            <option value="grow">Grow Guide / Seed Kits</option>
+            <option value="produce">Local Produce / Market Stall</option>
+            <option value="compost">Composting & Soil Tips</option>
+            <option value="partnership">Partner with us (Farms)</option>
+            <option value="other">Other Questions</option>
+          </select>
+        </div>
+        <div>
+          <label for="contactMessage" class="font-display font-semibold text-sm text-[var(--brown)] block mb-1.5">Your Message</label>
+          <textarea id="contactMessage" class="input-bubble" rows="4" placeholder="Type your message here..." required></textarea>
+        </div>
+        <button type="submit" id="contactSubmit" class="btn-bubble btn-terra font-semibold w-full justify-center py-3 text-base">
+          🚀 Send Message
+        </button>
+      </form>
+      
+      <!-- Success Box -->
+      <div id="contactSuccess" class="hidden text-center space-y-4 py-8">
+        <div class="text-6xl animate-bounce">📬</div>
+        <h3 class="font-display font-semibold text-2xl text-[var(--moss-dark)]">Message Sent Successfully!</h3>
+        <p class="text-sm text-[var(--brown)]/75 max-w-sm mx-auto">
+          Thanks for reaching out! Sprout and the team will get back to you shortly. Check your inbox for a confirmation.
+        </p>
+        <button onclick="resetContactForm()" class="btn-bubble btn-outline font-semibold px-6 py-2.5 text-sm">
+          Send another message
+        </button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="py-14 px-5" style="background:var(--brown);">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <div class="md:col-span-2">
+        <p class="font-display text-2xl text-[var(--sun)] mb-2">🌱 GrowLocal</p>
+        <p class="text-sm text-white/65 leading-relaxed max-w-xs">Empowering the next generation of home farmers and local food supporters.</p>
+        <div class="flex gap-3 mt-4">
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">📸</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">🎵</a>
+          <a href="#" onclick="return false;" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-lg transition-colors">▶️</a>
+        </div>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Pages</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="index.html"     class="hover:text-white transition-colors">🏠 Home</a></li>
+          <li><a href="grow.html"      class="hover:text-white transition-colors">🌱 Grow Guide</a></li>
+          <li><a href="produce.html"   class="hover:text-white transition-colors">🥬 Local Produce</a></li>
+          <li><a href="community.html" class="hover:text-white transition-colors">👥 Community</a></li>
+          <li><a href="quiz.html"      class="hover:text-white transition-colors">🎯 Plant Quiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display font-semibold text-[var(--sun)] text-sm uppercase tracking-wider mb-4">Company</p>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li><a href="about.html"   class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/15 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/40">
+      <span>© 2025 GrowLocal. Made with 🌱 for young farmers everywhere.</span>
+      <span>Grow Fresh · Live Better · Buy Local</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toastContainer" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/cart.js"></script>
+<script>
+/* Scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view'); }), {threshold:0.12});
+document.querySelectorAll('.scroll-fade').forEach(el => io.observe(el));
+
+/* Custom Form Validation & Submit handling */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const topic = document.getElementById('contactTopic').value;
+  const message = document.getElementById('contactMessage').value.trim();
+  
+  if (!name) {
+    showToast('⚠️ Please enter your name.');
+    return;
+  }
+  if (!email || !validateEmail(email)) {
+    showToast('⚠️ Please enter a valid email address.');
+    return;
+  }
+  if (!topic) {
+    showToast('⚠️ Please select a topic.');
+    return;
+  }
+  if (!message) {
+    showToast('⚠️ Please enter your message.');
+    return;
+  }
+  
+  // Submit animation
+  const submitBtn = document.getElementById('contactSubmit');
+  submitBtn.disabled = true;
+  submitBtn.textContent = '⏳ Sending message...';
+  
+  setTimeout(() => {
+    document.getElementById('contactForm').classList.add('hidden');
+    document.getElementById('contactSuccess').classList.remove('hidden');
+    showToast('🚀 Message sent successfully!');
+  }, 1200);
+});
+
+function validateEmail(email) {
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return re.test(email);
+}
+
+function resetContactForm() {
+  document.getElementById('contactForm').reset();
+  document.getElementById('contactForm').classList.remove('hidden');
+  document.getElementById('contactSuccess').classList.add('hidden');
+  const submitBtn = document.getElementById('contactSubmit');
+  submitBtn.disabled = false;
+  submitBtn.textContent = '🚀 Send Message';
+}
+
+/* Back to top */
+const btt = document.getElementById('backToTop');
+if (btt) {
+  window.addEventListener('scroll', () => btt.classList.toggle('visible', window.scrollY > 300), {passive:true});
+}
+</script>
+</body>
+</html>
