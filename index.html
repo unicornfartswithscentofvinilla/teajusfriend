@@ -173,14 +173,14 @@
       <p class="text-[var(--brown)]/70 mt-2">Tap any card to add it to your garden list!</p>
     </div>
 
-    <div class="relative">
+    <div class="relative px-10 sm:px-12">
       <div class="overflow-hidden rounded-3xl" id="carouselWrapper">
         <div id="carouselTrack" class="carousel-track flex">
 
           <div class="carousel-card px-3">
-            <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow"
+            <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow relative"
                  onclick="addToList('Holy Basil')">
-              <span class="badge-lumpy absolute -top-3 -left-3 bg-[var(--leaf)] text-white px-3 py-1 rounded-full text-xs font-semibold" style="transform:rotate(-6deg);">Year-round</span>
+              <span class="badge-lumpy absolute top-3 left-3 bg-[var(--leaf)] text-white px-3 py-1 rounded-full text-xs font-semibold">Year-round</span>
               <div class="text-6xl mb-4">🌿</div>
               <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Holy Basil</h3>
               <p class="text-sm text-[var(--brown)]/70 mt-1">The #1 herb for beginners. Harvest in 30 days!</p>
@@ -194,7 +194,7 @@
           <div class="carousel-card px-3">
             <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow relative"
                  onclick="addToList('Chili Pepper')">
-              <span class="badge-lumpy absolute -top-3 -left-3 bg-[var(--terracotta)] text-white px-3 py-1 rounded-full text-xs font-semibold">High Yield</span>
+              <span class="badge-lumpy absolute top-3 left-3 bg-[var(--terracotta)] text-white px-3 py-1 rounded-full text-xs font-semibold">High Yield</span>
               <div class="text-6xl mb-4">🌶️</div>
               <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Chili Pepper</h3>
               <p class="text-sm text-[var(--brown)]/70 mt-1">One plant = hundreds of chilies per season!</p>
@@ -208,7 +208,7 @@
           <div class="carousel-card px-3">
             <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow relative"
                  onclick="addToList('Morning Glory')">
-              <span class="badge-lumpy absolute -top-3 -left-3 bg-[var(--sun)] text-[var(--brown)] px-3 py-1 rounded-full text-xs font-semibold">Fastest!</span>
+              <span class="badge-lumpy absolute top-3 left-3 bg-[var(--sun)] text-[var(--brown)] px-3 py-1 rounded-full text-xs font-semibold">Fastest!</span>
               <div class="text-6xl mb-4">🥬</div>
               <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Morning Glory</h3>
               <p class="text-sm text-[var(--brown)]/70 mt-1">Seed to harvest in just 3 weeks!</p>
@@ -235,7 +235,7 @@
           <div class="carousel-card px-3">
             <div class="bg-white rounded-3xl p-6 shadow-lg text-center cursor-pointer hover:shadow-xl transition-shadow relative"
                  onclick="addToList('Green Onion')">
-              <span class="badge-lumpy absolute -top-3 -left-3 bg-[var(--sun)] text-[var(--brown)] px-3 py-1 rounded-full text-xs font-semibold">FREE!</span>
+              <span class="badge-lumpy absolute top-3 left-3 bg-[var(--sun)] text-[var(--brown)] px-3 py-1 rounded-full text-xs font-semibold">FREE!</span>
               <div class="text-6xl mb-4">🧅</div>
               <h3 class="font-display font-semibold text-lg text-[var(--moss-dark)]">Green Onion</h3>
               <p class="text-sm text-[var(--brown)]/70 mt-1">Regrow from scraps in a glass of water!</p>
@@ -261,8 +261,8 @@
 
         </div>
       </div>
-      <button onclick="slideCarousel(-1)" class="btn-bubble btn-white absolute left-0 md:-left-6 top-1/2 -translate-y-1/2 w-11 h-11 justify-center text-xl !rounded-full shadow-lg" aria-label="Previous">‹</button>
-      <button onclick="slideCarousel(1)"  class="btn-bubble btn-white absolute right-0 md:-right-6 top-1/2 -translate-y-1/2 w-11 h-11 justify-center text-xl !rounded-full shadow-lg" aria-label="Next">›</button>
+      <button onclick="slideCarousel(-1)" class="btn-bubble btn-white absolute left-0 top-1/2 -translate-y-1/2 w-11 h-11 justify-center text-xl !rounded-full shadow-lg" aria-label="Previous">‹</button>
+      <button onclick="slideCarousel(1)"  class="btn-bubble btn-white absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 justify-center text-xl !rounded-full shadow-lg" aria-label="Next">›</button>
     </div>
     <div id="carouselDots" class="flex justify-center gap-2 mt-6"></div>
 
