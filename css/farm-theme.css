@@ -21,6 +21,8 @@
 /* ---- Base ---- */
 *, *::before, *::after { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   font-family: 'Quicksand', sans-serif;
   background: var(--cream);
@@ -65,6 +67,10 @@ body {
   opacity: 0.85;
   filter: blur(0.5px);
   animation: drift 40s linear infinite;
+  display: none;
+}
+@media (min-width: 768px) {
+  .cloud { display: block; }
 }
 .cloud::before, .cloud::after {
   content: "";
@@ -138,6 +144,11 @@ body {
 }
 .btn-bubble:hover  { transform: translateY(-2px); box-shadow: 0 8px 0 rgba(0,0,0,0.18); }
 .btn-bubble:active { transform: translateY(6px);  box-shadow: 0 0 0 rgba(0,0,0,0.18); }
+.btn-bubble:focus-visible {
+  outline: 3px solid rgba(74,56,38,0.25);
+  outline-offset: 3px;
+  box-shadow: 0 8px 0 rgba(0,0,0,0.18);
+}
 
 /* Colour variants */
 .btn-moss       { background: var(--moss);           color: #fff; }
@@ -179,8 +190,9 @@ body {
 .carousel-track {
   display: flex;
   transition: transform .5s cubic-bezier(.65,0,.35,1);
+  will-change: transform;
 }
-.carousel-card { flex: 0 0 100%; }
+.carousel-card { flex: 0 0 100%; min-width: 0; }
 @media (min-width: 768px) { .carousel-card { flex: 0 0 33.333%; } }
 
 /* ====================================================
@@ -201,6 +213,10 @@ body {
 .filter-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 0 rgba(0,0,0,0.10);
+}
+.filter-btn:focus-visible {
+  outline: 3px solid rgba(75,122,78,0.25);
+  outline-offset: 3px;
 }
 .filter-btn.active {
   background: var(--moss);
@@ -257,6 +273,10 @@ body {
   background: #f0f9f0;
   transform: translateY(-3px);
   box-shadow: 0 7px 0 rgba(0,0,0,0.08);
+}
+.quiz-option-btn:focus-visible {
+  outline: 3px solid rgba(75,122,78,0.25);
+  outline-offset: 3px;
 }
 .quiz-option-btn.selected {
   background: var(--moss);
@@ -347,7 +367,8 @@ body {
   transition: border-color .2s ease;
 }
 .newsletter-input::placeholder { color: rgba(74,56,38,0.45); }
-.newsletter-input:focus { border-color: var(--moss); }
+.newsletter-input:focus,
+.newsletter-input:focus-visible { border-color: var(--moss); outline: none; }
 
 /* ====================================================
    STEP TIMELINE (Grow Guide)
